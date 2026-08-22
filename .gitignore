@@ -1,0 +1,20 @@
+# secrets
+.refero.key
+*.key
+.env
+.env.*
+
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+
+# os
+.DS_Store
+Thumbs.db
+
+# moodboard = references de style privees, jamais shippees
+moodboard/

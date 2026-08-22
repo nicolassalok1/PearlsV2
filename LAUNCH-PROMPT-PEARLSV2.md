@@ -1,0 +1,29 @@
+Charge le skill **site-conductor** et déroule son pipeline complet (Stage 1 → 5) pour construire le site **Pearls V2**. On repart de zéro : aucune identité héritée — la direction artistique sort exclusivement du moodboard ci-dessous.
+
+**Prérequis** — vérifie avant de commencer :
+
+- **Modèle : Claude Fable 5 (`claude-fable-5`)** — tout le pipeline se déroule sur Fable 5. Si la session tourne sur un autre modèle, signale-le et attends que je bascule (`/model claude-fable-5`) avant d'entamer le Stage 1.
+- Skills `site-conductor`, `design-dna` et `refero-design` disponibles ; MCP `refero` et `21st.dev` actifs (+ Higgsfield si présent, pour l'imagerie).
+- Règle du conducteur : si une autorité manque, dis-le et stoppe le stage concerné — n'improvise jamais son rôle.
+
+**Entrée 1 — Moodboard** : toutes les photos de `moodboard/` (dossier connecté PearlsV2). Désigne UNE tuile dominante — celle qui porte l'identité la plus forte ; si le choix est ambigu, demande-moi avant d'aller plus loin (un mauvais choix ici empoisonne tous les stages suivants). Jamais de mesure de couleur moyennée sur le moodboard entier ; les autres tuiles n'apportent que des détails secondaires étroits, jamais une seconde identité.
+
+**Entrée 2 — Brief de sens** : Pearls vend des bijoux en perles en e-commerce éditorial, positionnement haut de gamme contemporain — pas le luxe à logo. Achat réfléchi, panier élevé : le site doit construire le désir ET la confiance (matières, retours, paiement) sans casser le silence visuel. Ton : sensuel, précis, silencieux ; zéro superlatif. [Corrige si faux : nom de marque public, gamme de prix, FR/EN, collections.]
+
+**Entrée 3 — Référence UX (refero)** : ORYZO AI — https://styles.refero.design/style/1f204e95-454a-437e-845b-c1b169d35607
+⚠️ Piège d'ids connu et déjà résolu : les uuids des URLs styles.refero.design n'existent pas côté MCP. Pour le MCP, appelle `refero_get_style` avec **a50a4f59-4946-4707-a9bc-08f1f1733cbc** (mapping vérifié le 2026-08-22 — ne perds pas d'appels à re-essayer l'uuid de l'URL). Lis les DEUX sources — la page publique est le meilleur brief (version curatée), le dump MCP le meilleur inventaire — mais n'emprunte que la CHORÉGRAPHIE : chapitres plein viewport sticky, un objet-fil continu qui change d'état au fil du scroll (scrub natif, jamais de hijack de molette), rail vertical de chapitres, chrome fixe silencieux, une seule voix conversationnelle par chapitre. Rejette en bloc tous ses tokens visuels (crème, rouille #dc5000, dark par défaut, capitales systématiques, pointillés, Halyard) : le visuel appartient à la DNA du Stage 1, à elle seule. Après le verrou du Stage 1, `refero_search_styles` est interdit sur ce projet — la direction ne se re-choisit pas.
+
+**Base design system (chrome UI — à améliorer, jamais écraser)** : repars de ce système comme squelette : https://claude.ai/design/p/d9c45897-9569-453c-8cad-5ec650f3afd1?via=share
+Si le lien est inaccessible, son essence : PP Neue Montreal graisse 350 partout (hiérarchie par la taille seule, display ≈1.7× body, max 3 tailles par frame), UI en pilules, hairlines 0.5px, zéro ombre (élévation par ton de surface), page 1200px, sections espacées ~94px, un seul accent couleur en contour/texte jamais en fill, photographie pleine largeur sans radius, jamais de texte sur photo. Au Stage 4, re-tokenise ce squelette avec la palette/typo de la nouvelle DNA : source unique de tokens générée depuis `dna.json`, renommages via alias dépréciés + notes de migration, aucun literal visuel dans le code composant.
+
+**Déroulé et checkpoints (réels — tu t'arrêtes)** :
+
+- **Stage 1** (design-dna sur la tuile dominante seule) : émets le dossier du skill d'identité à la racine du dossier connecté — nomme-le d'après l'identité trouvée, pas « V2 ». Checkpoint : montre-moi `PROMPT.md` (≤2048 octets, l'image de référence toujours jointe avec) et nomme le weird move. Tu n'avances pas sans mon accord.
+- **Stage 2** (refero-design, avec `PROMPT.md` + image en source visuelle verrouillée — une contrainte, pas une suggestion) : archétypes par chapitre, séquence du récit au scroll ancrée sur la chorégraphie ORYZO, plan de motion — refero décide QUOI bouge et quand ; durées et easing viennent de la DNA. Checkpoint : je valide le decision ledger, chaque emprunt tracé « source → règle préservée ».
+- **Stage 3** (21st.dev) : composants importés structure + comportement seulement, tout token visuel strippé à l'arrivée (radius, ombres, palette, échelle d'espacement) ; livrable = manifeste nom / source / ce qui a été strippé. Test du stage : si le styling par défaut d'un composant survit jusqu'au build, le stage a échoué.
+- **Stage 4** (build, Next.js sauf contre-ordre) : les composants consomment les tokens issus de `dna.json`, rien d'autre. Ré-attache `PROMPT.md` + l'image de référence en FIN de prompt, juste avant toute génération — le payload de 2 Ko ne doit pas rester enterré au milieu du contexte.
+- **Stage 5** (validation — la boucle doit se fermer) : screenshot du site RENDU (pas la maquette) → `tools/check.py` du skill émis + passe QA refero (rendu comparé au verrou, dérive corrigée) + contrôles scroll : arrêt à 25/50/75 % de chaque chapitre sans jamais de texte sur photo à AUCUNE frame ; `prefers-reduced-motion` = la page complète en statique, pas une version dégradée ; scroll natif partout ; 60 fps au scrub. Boucle jusqu'au vert — ne rends jamais un écart avec une excuse.
+
+**Autorités (jamais moyennées)** : conflit visuel → la DNA gagne ; conflit structurel → refero gagne. Imagerie de production : générée ou licenciée — si le moodboard contient des éditos publiés, ils restent des références de style, jamais shippés tels quels ; jamais de référence avec visage identifiable dans une génération ; 1 still validé par `check.py` AVANT toute vidéo ; composition et échelle des objets dans la PREMIÈRE phrase de chaque prompt image.
+
+Commence par le Stage 1 et présente-moi le checkpoint.
