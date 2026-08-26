@@ -1,6 +1,7 @@
 "use client";
 
 // PDP : rail de vignettes / image majeure / panneau achat (ledger C1, galerie strippée Embla),
+// vues = les 3 vues propres de la pièce (E4) ; longueurs propres à chaque pièce (E6).
 // accordéons de réassurance sous le CTA (C2), récit éditorial après le bloc achat.
 
 import { useState } from "react";
@@ -10,18 +11,13 @@ import SatinStill from "@/components/SatinStill";
 import { PIECES, prixFmt, type Piece } from "@/lib/pieces";
 import { usePanier } from "@/lib/panier";
 
-const LONGUEURS = ["42 cm", "50 cm"];
-
 export default function FichePiece({ piece }: { piece: Piece }) {
   const { ajouter } = usePanier();
-  const [longueur, setLongueur] = useState(LONGUEURS[0]);
+  const [longueur, setLongueur] = useState(piece.longueurs[0]);
   const autres = PIECES.filter((p) => p.slug !== piece.slug).slice(0, 2);
 
-  const vues = [
-    { src: piece.image, alt: `${piece.nom} sur soie ivoire` },
-    { src: "/img/macro-nacre.jpg", alt: "La matière de près : nacre sur peau" },
-    { src: "/img/porte-festons.jpg", alt: "Le porté, vu de dos" },
-  ];
+  // E4 : trois vues DE la pièce — satin-still, porté sans visage, macro (lib/pieces.ts).
+  const vues = piece.vues;
 
   return (
     <main>
@@ -33,7 +29,7 @@ export default function FichePiece({ piece }: { piece: Piece }) {
           <p className="t-caption">{piece.matiere}</p>
           <p className="t-num">{prixFmt(piece.prix)}</p>
           <div className="choix" role="radiogroup" aria-label="Longueur">
-            {LONGUEURS.map((l) => (
+            {piece.longueurs.map((l) => (
               <button
                 key={l}
                 className={`pill${l === longueur ? " pill-solid" : ""}`}

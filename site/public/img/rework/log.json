@@ -1,0 +1,160 @@
+{
+ "hero-net": {
+  "src": "H1",
+  "size": [
+   2560,
+   1440
+  ],
+  "bytes": 348398,
+  "check": "88.6 / 183 / 7.8"
+ },
+ "hero-net-1440": {
+  "src": "H1",
+  "size": [
+   1440,
+   810
+  ],
+  "bytes": 143886,
+  "check": "88.6 / 183 / 7.8"
+ },
+ "hero-net-p": {
+  "src": "H1p",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 282826,
+  "check": "89.7 / 173 / 1.5"
+ },
+ "hero-net-m": {
+  "src": "H1m",
+  "size": [
+   1080,
+   1920
+  ],
+  "bytes": 231672,
+  "check": "92.1 / 178 / 5.8"
+ },
+ "porte-festons": {
+  "src": "P4",
+  "size": [
+   2560,
+   1440
+  ],
+  "bytes": 498138,
+  "check": "81.0 / 171 / 4.5"
+ },
+ "porte-festons-1440": {
+  "src": "P4",
+  "size": [
+   1440,
+   810
+  ],
+  "bytes": 114566,
+  "check": "81.1 / 171 / 4.4"
+ },
+ "porte-festons-p": {
+  "src": "P4p",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 457324,
+  "check": "92.6 / 152 / 0.7"
+ },
+ "porte-festons-m": {
+  "src": "P4m",
+  "size": [
+   1080,
+   1920
+  ],
+  "bytes": 255846,
+  "check": "90.1 / 164 / 2.8"
+ },
+ "macro-nacre-m": {
+  "src": "M2p",
+  "size": [
+   1080,
+   1920
+  ],
+  "bytes": 325164,
+  "check": "96.9 / 160 / 7.2"
+ },
+ "piece-ras-du-cou": {
+  "src": "S1",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 243616,
+  "check": "95.5 / 153 / 0.0"
+ },
+ "piece-ras-du-cou-768": {
+  "src": "S1",
+  "size": [
+   768,
+   1024
+  ],
+  "bytes": 76696,
+  "check": "95.5 / 153 / 0.0"
+ },
+ "piece-princesse": {
+  "src": "S2",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 390566,
+  "check": "99.5 / 154 / 0.0"
+ },
+ "piece-princesse-768": {
+  "src": "S2",
+  "size": [
+   768,
+   1024
+  ],
+  "bytes": 95318,
+  "check": "99.5 / 154 / 0.0"
+ },
+ "piece-double-rang": {
+  "src": "S3",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 598372,
+  "check": "92.7 / 177 / 2.2"
+ },
+ "piece-double-rang-768": {
+  "src": "S3",
+  "size": [
+   768,
+   1024
+  ],
+  "bytes": 76466,
+  "check": "92.7 / 177 / 2.2"
+ },
+ "piece-opera": {
+  "src": "S4",
+  "size": [
+   1536,
+   2048
+  ],
+  "bytes": 276626,
+  "check": "97.7 / 172 / 0.0"
+ },
+ "piece-opera-768": {
+  "src": "S4",
+  "size": [
+   768,
+   1024
+  ],
+  "bytes": 62604,
+  "check": "97.7 / 172 / 0.0"
+ },
+ "macro-nacre-p": {
+  "src": "M2p recadr\u00e9 bas 3:4",
+  "bytes": 524474,
+  "check": "96.4 / 163 / 8.4"
+ }
+}

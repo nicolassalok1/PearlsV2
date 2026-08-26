@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" style={{ ["--header-h" as string]: "3.4rem" }}>
+    <html lang="fr" style={{ ["--header-h" as string]: "calc(2 * var(--s2) + 1.7rem)" }}>
       <body>
         <PanierProvider>
           <Header />
