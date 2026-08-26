@@ -149,3 +149,15 @@ Archives publiées sur le stockage Higgsfield et tirées par `.github/workflows/
 
 Les sources 2K (PNG) restent sur le stockage Higgsfield (job ids ci-dessus) ; le dépôt ne porte que les
 dérivés web. Solde crédits après l'imagerie : voir `REWORK-HIGGSFIELD.md` (en-tête).
+
+Livraison effective (26/08, 11 h 48 UTC) : le pont a tourné une fois (`workflow_dispatch`, commit `38ac11c` sur
+`rework-higgsfield`) ; les mêmes archives, téléchargées en parallèle depuis l'espace de travail (le CDN était devenu
+joignable), donnent des arbres identiques (`site/public/fil` `7b576e27`, `img/rework` `3bfc1037`, `video` `b991fe40`,
+`img/pdp` `de6f230f`). Le workflow est retiré à la clôture.
+
+## 10. Dérivés produits à la validation 5' (sans nouvelle génération)
+
+| Dérivé | Source | Chaîne | Contrôle |
+|---|---|---|---|
+| `site/public/video/hero-net.webm` (456 Ko) · `porte-festons.webm` (174 Ko) | VH1 / VP4 (`hero-net.mp4`, `porte-festons.mp4`, H.264 1928 px) | ffmpeg libvpx-vp9, CRF 28, 1440×804, 24 fps, sans audio — première `<source>`, mp4 en repli | SSIM 0,986 / 0,983 vs mp4 ; frames rendues à 25/50/75 % : 84,1–84,8 / 174 / 2,0 et 79,8–80,4 / 172–173 / 4,5–4,6 (`VALIDATION.md` v2) |
+| `site/public/img/rework/macro-nacre.webp` (222 Ko) | `site/public/img/macro-nacre.jpg` (M2, 1536², validé au run 1, conservé) | Pillow webp q86 | 92,9 % / 188 / 7,8 % (jpg : 92,9 / 187 / 7,9) |

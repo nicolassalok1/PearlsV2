@@ -102,9 +102,11 @@ def arrets(page):
     }""" % (NB, NB))
 
 def parcours(page, vp, tag, captures=True):
+    # arrêts atteints en défilement instantané (scroll-behavior: smooth est celui du rail, pas du harnais) :
+    # chaque capture est prise exactement à l'arrêt annoncé
     for ch in arrets(page):
         for f, y in zip((0, .25, .5, .75, 1), ch["stops"]):
-            page.evaluate(f"window.scrollTo(0, {max(0, y)})")
+            page.evaluate(f"window.scrollTo({{ top: {max(0, y)}, behavior: 'instant' }})")
             page.wait_for_timeout(160)
             hits = page.evaluate(HIT_TEST)
             if hits: rapport["overlaps"].append({"vp": tag, "chapitre": ch["id"], "stop": f, "hits": hits[:8]})
@@ -115,6 +117,13 @@ def parcours(page, vp, tag, captures=True):
                 png = OUT / f"{tag}-{ch['id']}-{int(f*100)}.png"
                 page.screenshot(path=str(png))
                 rapport["check"][png.name] = check_py(png)
+                # la bande du fil seule (fil sur sable — famille chrome : in-palette + void) à chaque arrêt
+                rb = page.evaluate("() => { const b = document.querySelector('[data-fil-bande]'); if (!b) return null; const r = b.getBoundingClientRect();"
+                                   " return r.width > 50 && r.height > 20 && r.top >= 0 && r.bottom <= innerHeight ? [r.left, r.top, r.width, r.height] : null; }")
+                if rb:
+                    cb = OUT / f"{tag}-{ch['id']}-{int(f*100)}-bande.png"
+                    page.screenshot(path=str(cb), clip={"x": rb[0], "y": rb[1], "width": rb[2], "height": rb[3]})
+                    rapport["check"][cb.name] = check_py(cb)
                 # la photographie seule (frame photo, doctrine check.py) : le plus grand média visible
                 r = page.evaluate("""() => { const vis = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e);
                     if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.05) return false; } return true; };
@@ -125,6 +134,32 @@ def parcours(page, vp, tag, captures=True):
                     crop = OUT / f"{tag}-{ch['id']}-photo.png"
                     page.screenshot(path=str(crop), clip={"x": r[0], "y": r[1], "width": r[2], "height": r[3]})
                     rapport["check"][crop.name] = check_py(crop)
+    # — franchissements : à 87,5 % de k, 100 % et 12,5 % de k+1 (t = 0,25 / 0,5 / 0,75 de la transition scrubbée) :
+    #   hit-tests au milieu des fondus séquentiels + check.py sur la bande (frames vidéo du fil rendues)
+    recit = page.evaluate("() => { const r = document.querySelector('[data-recit]'); if (!r) return null; return [r.getBoundingClientRect().top + scrollY, r.offsetHeight / %d]; }" % NB)
+    if recit:
+        top, L = recit
+        for k in range(NB - 1):
+            for lbl, pos in (("t25", k + .875), ("t50", k + 1.0), ("t75", k + 1.125)):
+                y = round(top + L * pos)
+                page.evaluate(f"window.scrollTo({{ top: {y}, behavior: 'instant' }})")
+                page.wait_for_timeout(200)
+                hits = page.evaluate(HIT_TEST)
+                if hits: rapport["overlaps"].append({"vp": tag, "chapitre": f"tr-{k+1}", "stop": lbl, "hits": hits[:8]})
+                fp = page.evaluate(FIL_PHOTO)
+                if fp: rapport["fil_sur_photo"].append({"vp": tag, "chapitre": f"tr-{k+1}", "stop": lbl, "cas": fp[:4]})
+                if captures:
+                    page.wait_for_timeout(200)
+                    rb = page.evaluate("() => { const b = document.querySelector('[data-fil-bande]'); if (!b) return null; const r = b.getBoundingClientRect();"
+                                       " return r.width > 50 && r.height > 20 && r.top >= 0 && r.bottom <= innerHeight ? [r.left, r.top, r.width, r.height] : null; }")
+                    if rb:
+                        cb = OUT / f"{tag}-tr-{k+1}-{lbl}-bande.png"
+                        page.screenshot(path=str(cb), clip={"x": rb[0], "y": rb[1], "width": rb[2], "height": rb[3]})
+                        rapport["check"][cb.name] = check_py(cb)
+                    if lbl == "t50":
+                        png = OUT / f"{tag}-tr-{k+1}-{lbl}.png"
+                        page.screenshot(path=str(png))
+                        rapport["check"][png.name] = check_py(png)
 
 def run():
     with sync_playwright() as p:
@@ -143,7 +178,7 @@ def run():
         def sur_reponse(resp):
             try:
                 if resp.request.resource_type in ("document", "script", "stylesheet", "image", "font", "media", "fetch", "xhr", "other"):
-                    b = len(resp.body()) if resp.status == 200 else 0
+                    b = len(resp.body()) if resp.status in (200, 206) else 0
                     poids["total"] += b; poids["n"] += 1
                     u = resp.url
                     if "/video/" in u: poids["video"] += b
@@ -155,7 +190,8 @@ def run():
         page.on("response", sur_reponse)
         page.goto(BASE + "/", wait_until="networkidle")
         page.wait_for_timeout(800)
-        rapport["poids"]["au_dessus_du_pli"] = dict(poids)  # avant tout scroll
+        rapport["poids"]["au_dessus_du_pli"] = json.loads(json.dumps(poids))  # instantané avant tout scroll (copie profonde)
+        rapport["poids"]["differes_au_chargement"] = page.evaluate("() => document.querySelectorAll('img[data-differe]').length")  # cadres lointains sans source (E8)
         rapport["wheel_listeners"] = page.evaluate("() => window.__wheelListeners")
         rapport["scene"] = page.evaluate("() => ({ recit: !!document.querySelector('[data-recit]'), cadres: document.querySelectorAll('.cadre').length, bande: !!document.querySelector('[data-fil-bande] canvas'), videos: document.querySelectorAll('video').length })")
 
@@ -163,29 +199,59 @@ def run():
         rapport["font_sizes"]["home"] = page.evaluate(FONT_AUDIT)
         # lecture vidéo : ch-1 actif → la vidéo joue ; ch-3 → en pause
         ch = arrets(page)
-        page.evaluate(f"window.scrollTo(0, {ch[0]['stops'][2]})"); page.wait_for_timeout(900)
-        rapport["video"] = {"ch1_joue": page.evaluate("() => { const v = document.querySelector('video'); return v ? !v.paused : null; }")}
-        page.evaluate(f"window.scrollTo(0, {ch[2]['stops'][2]})"); page.wait_for_timeout(500)
+        page.evaluate(f"window.scrollTo({{ top: {ch[0]['stops'][2]}, behavior: 'instant' }})"); page.wait_for_timeout(900)
+        rapport["video"] = {"ch1_joue": page.evaluate("() => { const v = document.querySelector('video'); return v ? (!v.paused && v.currentTime > 0) : null; }")}
+        page.evaluate(f"window.scrollTo({{ top: {ch[2]['stops'][2]}, behavior: 'instant' }})"); page.wait_for_timeout(500)
         rapport["video"]["ch3_pause"] = page.evaluate("() => [...document.querySelectorAll('video')].every(v => v.paused)")
+        page.evaluate(f"window.scrollTo({{ top: {ch[3]['stops'][2]}, behavior: 'instant' }})"); page.wait_for_timeout(900)
+        rapport["video"]["ch4_joue"] = page.evaluate("() => { const v = document.querySelectorAll('video')[1]; return v ? (!v.paused && v.currentTime > 0) : null; }")
+        rapport["video"]["ch4_source_posee"] = page.evaluate("() => { const v = document.querySelectorAll('video')[1]; return v ? !!v.querySelector('source') : null; }")
+        rapport["video"]["differes_apres_parcours"] = page.evaluate("() => document.querySelectorAll('img[data-differe]').length")
+        # — frames des boucles vidéo rendues à 25/50/75 % de leur durée (E8) : crop du <video> → check.py
+        for idx, k in ((0, 0), (1, 3)):
+            page.evaluate(f"window.scrollTo({{ top: {ch[k]['stops'][2]}, behavior: 'instant' }})"); page.wait_for_timeout(700)
+            for frac in (.25, .5, .75):
+                ok = page.evaluate("""([i, f]) => new Promise(res => { const v = document.querySelectorAll('video')[i]; if (!v || !v.duration) return res(null);
+                    v.pause(); const done = () => res([v.getBoundingClientRect().left, v.getBoundingClientRect().top, v.getBoundingClientRect().width, v.getBoundingClientRect().height]);
+                    v.addEventListener('seeked', done, { once: true }); v.currentTime = v.duration * f; setTimeout(() => res(null), 4000); })""", [idx, frac])
+                if ok:
+                    page.wait_for_timeout(120)
+                    png = OUT / f"d-video-ch-{k+1}-{int(frac*100)}.png"
+                    page.screenshot(path=str(png), clip={"x": ok[0], "y": ok[1], "width": ok[2], "height": ok[3]})
+                    rapport["check"][png.name] = check_py(png)
+                else:
+                    rapport["check"][f"d-video-ch-{k+1}-{int(frac*100)}.png"] = None
 
-        # — cadence de frames pendant un scrub continu de la page (rAF)
-        page.evaluate("window.scrollTo(0, 0)"); page.wait_for_timeout(300)
-        frames = page.evaluate("""
-          () => new Promise(res => { const deltas = []; let last = performance.now(); let y = 0;
-            const max = document.documentElement.scrollHeight - innerHeight;
-            const step = () => { const now = performance.now(); deltas.push(now - last); last = now; y += max / 300; window.scrollTo(0, y);
-              if (y < max) requestAnimationFrame(step); else res(deltas.slice(1)); };
-            requestAnimationFrame(step); })
-        """)
-        frames.sort(); n = len(frames)
-        rapport["frames"] = {"n": n, "p50": round(frames[n // 2], 1), "p95": round(frames[int(n * 0.95)], 1), "max": round(frames[-1], 1), "jank_over_20ms": sum(1 for d in frames if d > 20)}
+        # — cadence de frames pendant un scrub continu de la page (rAF, 600 pas ≈ 18 px/frame) : 3 passes (la 1re à
+        #   froid : décodages, boucles vidéo en lecture), chacune rapportée ; le verdict porte sur la médiane des p95
+        passes = []
+        for _ in range(3):
+            page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })"); page.wait_for_timeout(400)
+            frames = page.evaluate("""
+              () => new Promise(res => { const deltas = []; let last = performance.now(); let y = 0;
+                const max = document.documentElement.scrollHeight - innerHeight;
+                const step = () => { const now = performance.now(); deltas.push(now - last); last = now; y += max / 600; window.scrollTo({ top: y, behavior: 'instant' });
+                  if (y < max) requestAnimationFrame(step); else res(deltas.slice(1)); };
+                requestAnimationFrame(step); })
+            """)
+            frames.sort(); n = len(frames)
+            passes.append({"n": n, "p50": round(frames[n // 2], 1), "p95": round(frames[int(n * 0.95)], 1), "max": round(frames[-1], 1), "jank_over_20ms": sum(1 for d in frames if d > 20)})
+        med = sorted(passes, key=lambda x: x["p95"])[1]
+        rapport["frames"] = dict(med, passes=passes)
         rapport["poids"]["apres_scrub"] = {k: v for k, v in poids.items() if k != "detail"}
 
         # — PDP, collections, checkout
         for path, name in [("/piece/princesse", "pdp"), ("/collections", "collections"), ("/checkout", "checkout")]:
             page.goto(BASE + path, wait_until="networkidle"); page.wait_for_timeout(600)
             png = OUT / f"d-{name}.png"; page.screenshot(path=str(png))
-            if name == "pdp": rapport["check"][png.name] = check_py(png)
+            if name == "pdp":
+                rapport["check"][png.name] = check_py(png)
+                # la satin-still de la PDP jugée seule (frame photo) ; le plein cadre est une frame chrome
+                r = page.evaluate("() => { const m = [...document.querySelectorAll('main img')].map(e => e.getBoundingClientRect()).filter(r => r.width > 200 && r.top >= 0 && r.top < innerHeight && r.left >= 0 && r.right <= innerWidth).sort((a, b) => b.width * b.height - a.width * a.height)[0]; return m ? [m.left, m.top, m.width, Math.min(m.height, innerHeight - m.top)] : null; }")
+                if r:
+                    crop = OUT / "d-pdp-photo.png"
+                    page.screenshot(path=str(crop), clip={"x": r[0], "y": r[1], "width": r[2], "height": r[3]})
+                    rapport["check"][crop.name] = check_py(crop)
             hits = page.evaluate(HIT_TEST)
             if hits: rapport["overlaps"].append({"vp": "d", "chapitre": name, "stop": "load", "hits": hits[:8]})
             rapport["font_sizes"][name] = page.evaluate(FONT_AUDIT)
@@ -210,11 +276,16 @@ def run():
         for w, h, tag, suffixe in ((390, 844, "m", "-m.webp"), (768, 1024, "t", "-p.webp")):
             c = browser.new_context(viewport={"width": w, "height": h}, is_mobile=(w < 500), has_touch=(w < 500), device_scale_factor=2)
             pm = c.new_page(); pm.goto(BASE + "/", wait_until="networkidle"); pm.wait_for_timeout(800)
-            rapport["portrait"][tag] = pm.evaluate("() => [...document.querySelectorAll('.cadre picture img, .chapitre-photo picture img')].map(i => i.currentSrc.replace(/^https?:\\/\\/[^/]+/, ''))")
-            rapport["portrait"][tag + "_ok"] = all(s.endswith(suffixe) or "/img/macro-nacre" in s for s in rapport["portrait"][tag]) if rapport["portrait"][tag] else False
             rapport["portrait"][tag + "_videos"] = pm.evaluate("() => document.querySelectorAll('video').length")
             rapport["debordement"][tag] = pm.evaluate("() => document.documentElement.scrollWidth - innerWidth")
             parcours(pm, (w, h), tag)
+            # sources portrait : relevées chapitre par chapitre, au cœur de chacun (les cadres lointains n'ont pas de source, E8)
+            srcs = []
+            for ch in arrets(pm):
+                pm.evaluate(f"window.scrollTo({{ top: {ch['stops'][2]}, behavior: 'instant' }})"); pm.wait_for_timeout(350)
+                srcs += pm.evaluate("(id) => [...document.querySelectorAll(`[data-cadre='${id}'] picture img, #${id} .chapitre-photo picture img`)].map(i => i.currentSrc.replace(/^https?:\\/\\/[^/]+/, ''))", ch["id"])
+            rapport["portrait"][tag] = srcs
+            rapport["portrait"][tag + "_ok"] = len(srcs) == 3 and all(x.endswith(suffixe) for x in srcs)
             rapport["font_sizes"][tag] = pm.evaluate(FONT_AUDIT)
             for path, name in [("/piece/princesse", "pdp"), ("/checkout", "checkout")]:
                 pm.goto(BASE + path, wait_until="networkidle"); pm.wait_for_timeout(500)
@@ -227,15 +298,24 @@ def run():
 
     # ——— verdict compact
     checks = {k: v for k, v in rapport["check"].items() if v}
-    rouges = {k: v for k, v in checks.items() if (v["in_palette"] is not None and v["in_palette"] < 78) or (v["void"] is not None and v["void"] > 10) or (v["contraste"] is not None and v["contraste"] < 150 and not re.search(r"ch-[356]", k))}
+    # Doctrine check.py (VALIDATION.md v1, conservée) : le plancher de contraste p95−p05 vaut pour les frames
+    # photographiques (ch-1, ch-2, ch-4 et tout crop « -photo ») ; une frame chrome (ch-3, ch-5, ch-6, PDP,
+    # ce qui mesure son fond sable) est jugée sur in-palette et void, sa photo l'étant sur son crop.
+    # Build 4' : toute frame d'arrêt est une scène chrome (sable) portant la photo entière et la bande du fil ; le
+    # plancher de contraste s'applique donc aux crops « -photo » (la photographie) ; frames entières et crops
+    # « -bande » (fil sur sable) sont jugés sur in-palette et void. Les trois valeurs restent rapportées partout.
+    chrome = lambda k: not (k.endswith("-photo.png") or k.startswith("d-video-"))
+    rouges = {k: v for k, v in checks.items() if (v["in_palette"] is not None and v["in_palette"] < 78) or (v["void"] is not None and v["void"] > 10) or (v["contraste"] is not None and v["contraste"] < 150 and not chrome(k))}
     rapport["verdict"] = {
         "texte_sur_graphique": len(rapport["overlaps"]) == 0,
         "fil_sur_photo": len(rapport["fil_sur_photo"]) == 0,
         "check_rouges": list(rouges.keys()),
+        "captures_manquantes": [k for k, v in rapport["check"].items() if v is None],
         "wheel_non_passif": [l for l in (rapport["wheel_listeners"] or []) if not l["passive"]],
         "fps": rapport["frames"]["p95"] <= 20 if rapport["frames"] else None,
         "reduced_ok": rapport["reduced"].get("videos") == 0 and rapport["reduced"].get("sequences_chargees") == 0 and rapport["reduced"].get("bandes_statiques") == NB and rapport["reduced"].get("canvas") == 0,
         "poids_pli_ok": rapport["poids"]["au_dessus_du_pli"]["total"] <= 2_500_000,
+        "video_ok": rapport.get("video", {}).get("ch1_joue") is True and rapport.get("video", {}).get("ch3_pause") is True and rapport.get("video", {}).get("ch4_joue") is True,
         "portrait_ok": rapport["portrait"].get("m_ok") and rapport["portrait"].get("t_ok") and rapport["portrait"].get("m_videos") == 0 and rapport["portrait"].get("t_videos") == 0,
         "debordement_ok": all(v <= 0 for v in rapport["debordement"].values()),
     }

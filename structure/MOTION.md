@@ -38,6 +38,22 @@ cubic-bezier(0.16, 1, 0.3, 1) · zéro spring/bounce · scrub = position de scro
 - Secours documenté (jamais silencieux) : si le détourage vidéo scintille → luma key sur sable uni ;
   en dernier recours, 6 PNG alpha avec crossfade 900 ms (DNA) au franchissement et translation scrubbée.
 
+> **Build 4' (26/08) — rendu constaté.** (a) Les états et les frames ne sont pas des PNG alpha mais des **bandes
+> webp sur le sable chrome exact** (`#f2e7dd`) : la bande EST le sable, un détourage n'ajouterait rien et
+> retirerait l'ombre portée (signature « shadows redraw the net per frame ») ; le fond des frames vidéo est ramené
+> au chrome exact par un modèle de fond lissé (`imagerie/MANIFEST.md`, chaîne du fil). Le luma key du secours
+> devient donc la voie nominale, sans scintillement (états 97,6-99,5 % in-palette, void 0). (b) Frames décodées
+> à l'avance par transition, en ordre binaire (première, dernière, milieux — comportement importé
+> `@joyco/image-sequence`, `components/MANIFEST.md`) ; préchargement de la transition k→k+1 dès 40 % du
+> chapitre k ; frame exacte absente → la frame chargée la plus proche de la même transition, jamais un vide ni
+> une frame étrangère. (c) Franchissement : les cadres se fondent **séquentiellement** (k : 1→0 sur la première
+> moitié, k+1 : 0→1 sur la seconde), pas en crossfade 50/50 — aucune frame ne superpose deux chapitres (A6).
+> (d) `Fil.tsx` / `FilStatique.tsx` ne sont plus importés (alias dépréciés, retrait en V3). (e) Validation 5' :
+> les cadres sont des calques composés (`will-change: opacity`, `inert` + `pointer-events` pour les cadres éteints —
+> pas de `visibility`, qui re-peignait le cadre entrant au franchissement) ; les sources d'un cadre sont posées au
+> **cœur** du chapitre voisin (50 %), là où le fil est au repos, jamais pendant le scrub d'une transition ; la
+> première séquence n'est préchargée qu'au premier défilement (poids au-dessus du pli, E8).
+
 ## 2bis. Boucles vidéo des chapitres photo (E3 — déclenchées, ambiantes)
 
 - **Où** : ch-1 (hero) et ch-4 (porté) seulement ; ch-2 (macro) reste un still. Une boucle par frame, jamais deux.
@@ -48,6 +64,14 @@ cubic-bezier(0.16, 1, 0.3, 1) · zéro spring/bounce · scrub = position de scro
   l'entrée du chapitre (IntersectionObserver, comme les révélations §2), mise en pause à la sortie.
 - **Mobile** (≤ 768) : poster portrait (H1m / P4m) — pas de vidéo, sauf budget restant à l'étape 2
   (boucles 9:16 optionnelles, start = end = H1m / P4m).
+
+> **Build 4' (26/08)** : `<video muted playsinline loop preload="none" poster>` ; lecture / pause pilotées par le
+> chapitre actif du récit (`Recit` → `PhotoChapitre`), le seuil étant celui de la scène et non un
+> IntersectionObserver ; sous 48 rem, aucune balise vidéo n'est rendue (`<picture>` H1m / P4m). Boucles 9:16 :
+> non engagées (budget réservé à la validation). Validation 5' : lecture / pause pilotées impérativement par la
+> boucle de `Recit` (aucun re-render au franchissement) ; rendition **VP9 webm 1440 px** en première source
+> (hero 456 Ko, porté 174 Ko — décodable partout, Chromium headless compris), H.264 mp4 1928 px en repli ;
+> poster = la source 1440 déjà choisie par `<picture>` (un seul fichier).
 
 ## 2. Révélations de contenu (déclenchées — à l'entrée de chapitre)
 
@@ -72,8 +96,10 @@ tout, sous `prefers-reduced-motion`.
 
 ## 5. `prefers-reduced-motion` (loi Stage 5)
 
-> Évolution 26/08 (E1, E3, E8) : le fil = le PNG alpha de l'état du chapitre, posé dans la bande réservée ;
-> les boucles vidéo ne se lancent jamais — le `poster` (still validé) tient la frame ; aucune séquence de frames n'est chargée.
+> Évolution 26/08 (E1, E3, E8) : le fil = l'image de l'état du chapitre, posée dans la bande réservée
+> (Build 4' : la bande webp `F{k}.webp` en flux, `.fil-bande-statique`, dans chacun des six chapitres) ;
+> les boucles vidéo ne se lancent jamais — la frame est tenue par le still validé (Build 4' : `<picture>` seul, aucune
+> balise vidéo rendue) ; aucune séquence de frames n'est chargée, aucun canvas.
 
 La page complète en statique, pas une version dégradée : chaque chapitre rend son état final
 (objet-fil à l'état du chapitre, contenu révélé, photos posées). Le rail reste fonctionnel

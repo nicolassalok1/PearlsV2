@@ -1,8 +1,20 @@
 # Pearls V2 — Plan de rework imagerie (Higgsfield)
 
-**Statut : validé le 2026-08-26 (« go ») — étape 0 (amendements) livrée, checkpoint en attente.** Modèle : claude-fable-5.
-Livré à l'étape 0 : `structure/LEDGER.md` §E (E0–E8) · `structure/CHAPTERS.md` (amendement 26/08) · `structure/MOTION.md` §1 déprécié, §1bis, §2bis · `resille/dna.json` (`meta.amendments`, `surface.imagery_subject`, sources secondaires dépréciées ; `PROMPT.md` intact, 2047 octets) · `imagerie/BRIEFS.md`.
-Prochaine étape après validation : 1 — le fil (F1→F6, `check.py`, checkpoint stills avant toute vidéo).
+**Statut (2026-08-26) : étapes 0 → 5' livrées sur la branche `rework-higgsfield` — validation v2 entièrement verte sur
+les actifs réels (`site/qa/VALIDATION.md`, `validation/v2/`) ; clôture : retrait du pont `fetch-assets` (commit prêt
+sur `main` et sur la branche, à pousser par Nicolas).** Modèle : claude-fable-5. Solde Higgsfield après 3b : **138,95 cr**.
+Livré — étape 0 : `structure/LEDGER.md` §E (E0–E8) · `CHAPTERS.md` · `MOTION.md` §1bis, §2bis · `resille/dna.json` amendé
+(`PROMPT.md` intact) · `imagerie/BRIEFS.md`. Étapes 1-3 (`imagerie/MANIFEST.md`) : fil F1-F6 + V1-V5 → 6 états et 150 frames
+webp en bande sur sable chrome (pas de PNG alpha : la bande est le sable, l'ombre est gardée) · H1 (+p, +m) et VH1 · M2p ·
+P4 (+p, +m) et VP4 · S1-S4 · Q1-Q8 — tous verts à `check.py` ; zips + manifestes publiés sur les 4 emplacements du pont.
+Build 4' (`site/`) : `Recit` / `FilBande` / `ChapitreCadre` / `PhotoChapitre`, `pieces.ts` 4 colliers × 3 vues
+(**prix et calibres = gabarits à confirmer**), `qa.py` v2 ; `structure/CHAPTERS.md` « Build 4' » consigne les placements
+constatés (grille ch-3 et blocs ch-5 au-dessus de la bande). Validation 5' : `qa.py` v2 sur le rendu réel — 188 mesures
+`check.py` (frames, crops photo, crops bande, frames vidéo rendues) toutes vertes, zéro texte sur graphique à tous les
+arrêts et franchissements, fil × photo 0, scroll natif, p95 18,7 ms, reduced-motion statique, 1,2-1,7 Mo au-dessus du
+pli, sources portrait servies à 390/768 ; 9 écarts trouvés et corrigés (`VALIDATION.md` v2 § Écarts). Les actifs
+validés ont été livrés dans `site/public/` (fil, img/rework, video, img/pdp) — le CDN Higgsfield est finalement
+devenu joignable depuis l'espace de travail, le pont Actions n'a servi qu'une fois (commit `38ac11c`) et est retiré.
 Ce fichier porte l'état du rework : son en-tête passe à « validé », puis « étape N en cours », puis « clos » —
 une session qui lit le dossier reprend ici.
 
@@ -97,7 +109,7 @@ Sujet partout : colliers de perles classiques — perles rondes calibrées, nacr
 | S1–S4 | Ch-3 + /collections | `satin-still` | Chaque collier en boucle ouverte sur soie ivoire froissée, clé chaude, à l'échelle des satin-stills verts du run 1 ; attache hors champ. | `nano_banana_pro` 2K, 3:4 | 4 jpg | check.py + no-metal |
 | Q1–Q8 | PDP (2 vues × 4 pièces) | `festoon` / `net` macro | Porté sans visage (cou/décolleté ou dos) + macro du rang, avec S-n en `image_references` (même collier). | `nano_banana_pro` | 8 jpg 3:4 | check.py |
 
-Total : **25 stills finaux** (6 fil + 3 hero + 1 macro portrait + 3 porté + 4 satin + 8 PDP), **7 clips**, 6 détourages image + 5 vidéo. Taux de rejet prévu ×2,5 sur les stills (leçons du run 1), ×2 sur les clips.
+Total : **25 stills finaux** (6 fil + 3 hero + 1 macro portrait + 3 porté + 4 satin + 8 PDP), **7 clips**, 6 détourages image + 5 vidéo. **Réalisé (voir `imagerie/MANIFEST.md`)** : les états et frames du fil sont livrés en bandes webp sur le sable chrome exact, pas en PNG alpha — le détourage était sans objet (la bande est le sable) et aurait retiré l'ombre portée. Taux de rejet prévu ×2,5 sur les stills (leçons du run 1), ×2 sur les clips.
 
 **Budget estimé** : stills ≈ 25 × `soul_2` (3 cr) + 40 × `nano_banana_pro` 2K (80 cr) = **~83 cr** ; clips 14 × 8,75 = **~123 cr** ; outpaint/upscale ~15 × 2 = **~30 cr** ; détourages à préflighter. **Total ≈ 240 cr sur 375,94** — marge ~135 cr, soit 3 clips `seedance_2_5` de secours au maximum. Tout dépassement est annoncé avant d'être engagé.
 

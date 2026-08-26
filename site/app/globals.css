@@ -85,6 +85,8 @@ legend {
   inset-inline: 0;
   top: 0;
   z-index: 40;
+  height: var(--header-h); /* hauteur exacte = --header-h (layout.tsx) : les zones de la scène partent sous le header */
+  box-sizing: border-box;
   background: var(--ground); /* opaque : les caractères ne chevauchent jamais la photo */
   border-bottom: var(--hairline-w) solid var(--hairline);
 }
@@ -93,7 +95,7 @@ legend {
   align-items: center;
   justify-content: space-between;
   gap: var(--s4);
-  padding-block: var(--s2);
+  height: 100%;
 }
 .header-nav {
   display: flex;
@@ -169,11 +171,14 @@ legend {
   grid-template-rows: var(--haut-h) var(--fil-h) var(--bas-h);
   padding-top: var(--header-h, 0px);
   opacity: 0;
-  visibility: hidden;
+  will-change: opacity;   /* un calque par cadre : le fondu au franchissement est composé, jamais re-rastérisé */
+  pointer-events: none;
 }
 .cadre:first-of-type {
   opacity: 1;             /* avant hydratation : le premier chapitre est visible */
-  visibility: visible;
+}
+.cadre[data-visible] {
+  pointer-events: auto;
 }
 .cadre-haut {
   position: relative;
@@ -384,7 +389,8 @@ legend {
 .rail {
   position: fixed;
   right: calc(var(--margin) / 3);
-  top: 50%;
+  /* centré dans la zone haute (photo / grille), jamais sur la bande du fil (E2) */
+  top: calc(var(--header-h, 0px) + var(--haut-h) / 2);
   transform: translateY(-50%);
   z-index: 30;
   display: grid;

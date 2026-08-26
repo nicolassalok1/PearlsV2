@@ -23,7 +23,7 @@ const CHAPITRES = [
 
 const PHOTOS = {
   hero: { base: "hero-net", alt: "Sautoirs de perles classiques portés croisés sur un dos nu, en filet" },
-  macro: { base: "macro-nacre", srcDesktop: "/img/macro-nacre.jpg", alt: "Macro d'un rang de perles posé sur la peau, nœuds de soie visibles" },
+  macro: { base: "macro-nacre", srcDesktop: "/img/rework/macro-nacre.webp" /* export webp (q86) du carré 1536² validé au run 1, /img/macro-nacre.jpg conservé */, alt: "Macro d'un rang de perles posé sur la peau, nœuds de soie visibles" },
   porte: { base: "porte-festons", alt: "Rangs de perles classiques superposés en festons sur les épaules" },
 };
 
@@ -79,13 +79,13 @@ function Newsletter() {
   );
 }
 
-function Pieces() {
+function Pieces({ charger = true }: { charger?: boolean }) {
   return (
     <div className="col">
       <p className="voix-tete">Quatre pièces, une seule matière.</p>
       <div className="grille-4 grille-stills">
         {PIECES.map((p) => (
-          <SatinStill key={p.slug} piece={p} sizes="(max-width: 48rem) 40vw, 20vw" compact />
+          <SatinStill key={p.slug} piece={p} sizes="(max-width: 48rem) 40vw, 20vw" compact charger={charger} />
         ))}
       </div>
     </div>
@@ -108,17 +108,17 @@ function Boutique() {
 const SCENE: ChapitreDef[] = [
   {
     ...CHAPITRES[0],
-    haut: ({ actif, desktop }) => <PhotoChapitre {...PHOTOS.hero} video actif={actif} desktop={desktop} />,
+    haut: ({ desktop, proche }) => <PhotoChapitre {...PHOTOS.hero} video desktop={desktop} charger={proche} />,
     bas: <Voix texte="Un filet de perles, porté comme un vêtement." labels={["Pearls", "Rangs noués main"]} />,
   },
   {
     ...CHAPITRES[1],
-    haut: () => <PhotoChapitre {...PHOTOS.macro} />,
+    haut: ({ proche }) => <PhotoChapitre {...PHOTOS.macro} charger={proche} />,
     bas: <Voix texte="La nacre tient chaud à la peau." labels={["Eau douce", "Lustre profond", "Calibre choisi"]} />,
   },
   {
     ...CHAPITRES[2],
-    haut: () => <Pieces />,
+    haut: ({ proche }) => <Pieces charger={proche} />,
     bas: (
       <div className="col chapitre-voix-inner">
         <Link href="/collections">Toutes les pièces</Link>
@@ -127,7 +127,7 @@ const SCENE: ChapitreDef[] = [
   },
   {
     ...CHAPITRES[3],
-    haut: ({ actif, desktop }) => <PhotoChapitre {...PHOTOS.porte} video actif={actif} desktop={desktop} />,
+    haut: ({ desktop, proche }) => <PhotoChapitre {...PHOTOS.porte} video desktop={desktop} charger={proche} />,
     bas: <Voix texte="Le rang suit le corps, sans le tenir." />,
   },
   {
@@ -143,7 +143,9 @@ const SCENE: ChapitreDef[] = [
 ];
 
 export default function Accueil() {
-  const [reduit, setReduit] = useState<boolean | null>(null);
+  // La scène est le rendu nominal (et le HTML servi) ; le flux statique la remplace dès que la
+  // préférence reduced-motion est connue (MOTION.md §5).
+  const [reduit, setReduit] = useState(false);
   const [actif, setActif] = useState(0);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -156,7 +158,7 @@ export default function Accueil() {
 
   return (
     <main>
-      {reduit === null ? null : reduit ? (
+      {reduit ? (
         <>
           <RailPerles chapitres={CHAPITRES} />
           <Chapitre id="ch-1" nom="Le fil" photo={PHOTOS.hero} voix="Un filet de perles, porté comme un vêtement." labels={["Pearls", "Rangs noués main"]} etatFil={0} />

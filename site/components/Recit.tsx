@@ -5,12 +5,12 @@
 // bande réservée du fil (FilBande) dessinée frame par frame. Tout est scrubbé sur la position native
 // du scroll : aucune durée propre, aucun wheel hijack, aucun snap (A2, A7, MOTION.md §1bis).
 
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import ChapitreCadre from "./ChapitreCadre";
 import FilBande, { type FilBandeHandle } from "./FilBande";
 import { chapitreActif, LARGEUR_PISTE_SVH, NB_ETATS, opacites, positionFil, REPOS_DEBUT } from "@/lib/fil";
 
-export type Contexte = { actif: boolean; desktop: boolean };
+export type Contexte = { desktop: boolean; proche: boolean }; // proche : à ≤ 1 chapitre du chapitre de charge → sources posées (budget E8)
 export type ChapitreDef = {
   id: string;
   nom: string;
@@ -22,7 +22,9 @@ export default function Recit({ chapitres, onActif }: { chapitres: ChapitreDef[]
   const recit = useRef<HTMLDivElement>(null);
   const cadres = useRef<(HTMLElement | null)[]>([]);
   const bande = useRef<FilBandeHandle>(null);
-  const [actif, setActif] = useState(0);
+  // chapitre « de charge » : bascule au cœur du chapitre (50 %), là où le fil est au repos — les cadres
+  // à ≤ 1 chapitre posent alors leurs sources, jamais pendant le scrub d'une transition (budget E8, 60 fps)
+  const [charge, setCharge] = useState(0);
   const [desktop, setDesktop] = useState(false);
   const [petit, setPetit] = useState(false);
 
@@ -45,11 +47,16 @@ export default function Recit({ chapitres, onActif }: { chapitres: ChapitreDef[]
   useEffect(() => {
     const el = recit.current;
     if (!el) return;
+    // reduced-motion : la scène (rendu nominal servi) est remplacée par le flux statique dès l'hydratation —
+    // aucune boucle, aucun préchargement de séquence n'est engagé ici (MOTION.md §5).
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let haut = 0; // offset du récit dans le document
     let L = 1; // hauteur d'une piste en px
     let dernierActif = -1;
-    let dernierPrecharge = -1;
+    let dernierePrecharge = -1;
+    let derniereCharge = -1;
+    const dernieresOpacites: string[] = []; // le DOM n'est touché que si la valeur change (au repos : zéro mutation par frame)
 
     const mesurer = () => {
       const r = el.getBoundingClientRect();
@@ -65,28 +72,48 @@ export default function Recit({ chapitres, onActif }: { chapitres: ChapitreDef[]
       cadres.current.forEach((c, i) => {
         if (!c) return;
         const v = o[i];
-        c.style.opacity = v.toFixed(3);
+        const op = v.toFixed(3);
+        if (dernieresOpacites[i] === op) return;
+        dernieresOpacites[i] = op;
+        c.style.opacity = op;
+        // un cadre éteint est inerte (hors tabulation, hors arbre d'accessibilité, sans pointeur) ; il reste
+        // rastérisé dans son calque — pas de visibility:hidden, qui forcerait un re-paint au franchissement
         if (v <= 0) {
           if (!c.hasAttribute("inert")) c.setAttribute("inert", "");
-          c.style.visibility = "hidden";
+          if (c.hasAttribute("data-visible")) c.removeAttribute("data-visible");
         } else {
           if (c.hasAttribute("inert")) c.removeAttribute("inert");
-          c.style.visibility = "visible";
+          if (!c.hasAttribute("data-visible")) c.setAttribute("data-visible", "");
         }
       });
       bande.current?.dessiner(pos);
       // préchargement de la prochaine transition dès le cœur du chapitre
       const k = Math.min(NB_ETATS - 1, Math.floor(Math.max(0, y) / L));
       const f = Math.max(0, y) / L - k;
-      const cible = f >= 0.4 ? k : k - 1;
-      if (cible !== dernierPrecharge && cible >= 0) {
-        dernierPrecharge = cible;
+      const cible = f >= 0.4 ? k : y > 0 ? Math.max(0, k - 1) : -1;
+      if (cible !== dernierePrecharge && cible >= 0) {
+        dernierePrecharge = cible;
         bande.current?.precharger(cible);
+      }
+      const ch = Math.min(NB_ETATS - 1, f >= 0.5 ? k + 1 : k);
+      if (ch !== derniereCharge) {
+        derniereCharge = ch;
+        startTransition(() => setCharge(ch)); // rendu découpé par React : jamais un bloc long pendant le scrub
       }
       const a = chapitreActif(pos);
       if (a !== dernierActif) {
         dernierActif = a;
-        setActif(a);
+        // boucles vidéo pilotées ici, impérativement : aucun re-render des cadres au franchissement
+        // (le scrub de la transition est en cours) — lecture du chapitre actif, pause des autres (MOTION.md §2bis)
+        const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        cadres.current.forEach((c, i) => {
+          const v = c?.querySelector<HTMLVideoElement>("video[data-chapitre-video]");
+          if (!v) return;
+          if (i === a && !reduit) {
+            const p = v.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else v.pause();
+        });
         onActif?.(a);
       }
     };
@@ -106,7 +133,8 @@ export default function Recit({ chapitres, onActif }: { chapitres: ChapitreDef[]
       if (k >= 0 && k < NB_ETATS) window.scrollTo(0, haut + L * (k + REPOS_DEBUT + 0.15));
     }
     rendre();
-    bande.current?.precharger(0);
+    // la première transition n'est préchargée qu'au premier défilement (budget au-dessus du pli, E8) :
+    // ordre binaire + repli sur la frame la plus proche, elle est scrubbable bien avant 75 % du chapitre 1
     window.addEventListener("scroll", demander, { passive: true });
     window.addEventListener("resize", surResize);
     return () => {
@@ -132,7 +160,7 @@ export default function Recit({ chapitres, onActif }: { chapitres: ChapitreDef[]
             }}
             id={c.id}
             nom={c.nom}
-            haut={c.haut({ actif: i === actif, desktop })}
+            haut={c.haut({ desktop, proche: Math.abs(i - charge) <= 1 })}
             bas={c.bas}
           />
         ))}
