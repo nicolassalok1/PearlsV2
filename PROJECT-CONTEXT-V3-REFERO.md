@@ -4,15 +4,18 @@ Le contexte actuel du projet impose le pipeline site-conductor ; il contredit le
 
 ```
 Construire le site Pearls (bijoux en perles, e-commerce éditorial haut de gamme contemporain) en repartant de zéro
-avec le skill refero-design comme seule méthode : recherche de références Refero obligatoire, verrou de références,
-decision ledger, gates anti-averaging, build, QA sur le rendu réel. Modèle : Claude Fable 5 (claude-fable-5) — le
-signaler avant d'agir si la session tourne sur un autre modèle.
+avec deux skills et seulement deux : refero-design (la méthode — recherche de références Refero obligatoire, verrou,
+decision ledger, gates anti-averaging — et tout ce qui est structure, UX, motion, composition, copy) et design-dna
+(l'ambiance : identité visuelle codifiée depuis moodboard/ — palette, lumière, matière, typographie, interdits
+visuels, weird move ; le skill resille/ déjà émis est un point de départ valable). La DNA gouverne le look, refero
+gouverne tout le reste ; les tests de la DNA ne sont jamais des règles de mise en page. Modèle : Claude Fable 5
+(claude-fable-5) — le signaler avant d'agir si la session tourne sur un autre modèle.
 
 INTERDIT : le skill site-conductor et toutes ses lois (conducteur, trois autorités, bande réservée, scène à six
-chapitres, « jamais de texte sur photo à aucune frame », trois tailles de police max, photo jamais recadrée). Deux
-runs avec ce pipeline ont été jugés « très mauvais » puis « horrible » (main, commit fcd9dcb, https://pearls-v2.vercel.app).
-design-dna : optionnel, ambiance seulement (palette, lumière) — jamais de structure. Le skill d'identité resille/
-existe et peut servir de source d'ambiance.
+chapitres, « jamais de texte sur photo à aucune frame », trois tailles de police max, photo jamais recadrée) ; le
+squelette design system Claude Design de l'ancien brief (PP Neue Montreal 350, pilules, hairlines, zéro ombre) ;
+toute référence imposée d'avance (ORYZO compris). Deux runs avec ce pipeline ont été jugés « très mauvais » puis
+« horrible » (main, commit fcd9dcb, https://pearls-v2.vercel.app).
 
 ÉTAT = LE DOSSIER (dossier connecté C:\Users\Nathalie Asus\Dev\PearlsV2 = dépôt GitHub nicolassalok1/PearlsV2).
 Branche de travail V3 : v3-refero (depuis main). site/ est refait de zéro en conservant uniquement les actifs
