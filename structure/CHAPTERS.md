@@ -41,3 +41,28 @@ Une phrase conversationnelle par chapitre, française, déclarative, ≤12 mots,
 jamais d'impératif, zéro superlatif (DNA voice). Tout le reste : labels. Exemples de gabarit
 (à écrire au Stage 4 avec le contenu réel) : « La nacre tient chaud à la peau. » — jamais
 « Découvrez nos perles d'exception ».
+
+## Amendement du 2026-08-26 (ledger §E) — sujet, bande du fil, vidéo
+
+Sujet de toute image : **colliers de perles classiques** (E0). Le filet du chapitre 1 est fait de sautoirs
+portés croisés sur un dos nu ; le porté du chapitre 4, de rangs superposés en festons ; l'objet-fil est la
+Princesse 45 cm (E1). Le tableau des chapitres ci-dessus reste valable ; cette table le complète.
+
+| Ch. | Bande du fil (E2) — calque fixe, bande réservée à hauteur constante | État du fil au repos (50 % du chapitre) | Vidéo (E3) | Actifs (`REWORK-HIGGSFIELD.md` §4) |
+|-----|----------------------------------------------------------------------|------------------------------------------|------------|-------------------------------------|
+| 1 | entre la photo (au-dessus) et la voix (au-dessous) | F1 croisement | boucle VH1, poster H1 ; mobile = H1m | H1, H1p, H1m, VH1 |
+| 2 | idem | F2 ligne | still | M2 (validé), M2p |
+| 3 | entre la voix de tête et la grille `satin-still` | F3 feston | — | S1–S4 |
+| 4 | entre la photo et la voix | F4 festons | boucle VP4, poster P4 ; mobile = P4m | P4, P4p, P4m, VP4 |
+| 5 | entre les blocs de confiance (2 au-dessus, 2 au-dessous) | F5 tresse — le weird move, unique (D3) | — | F5 |
+| 6 | entre le CTA et la newsletter | F6 dénoué — sort du cadre à droite | — | F6 |
+
+Transitions F(k)→F(k+1) : scrubbées sur le franchissement (75 % du chapitre k → 25 % du chapitre k+1),
+détail dans `MOTION.md` §1bis. Les routes commerce n'ont pas de fil (inchangé).
+
+### Routes commerce — évolution (E4, E6)
+
+- **Pièces** : Ras-du-cou 40 cm · Princesse 45 cm · Double rang 42/45 cm · Opéra 80 cm (E6) —
+  remplacent Rang / Baroque / La Tresse / Feston dans `site/lib/pieces.ts` au Build 4'.
+- **/piece/[slug]** : le rail de vignettes porte les 3 vues de la pièce (E4) — satin-still S-n, porté Q-n-a, macro Q-n-b.
+- **/collections** : grille des 4 pièces ; interstitiel typographique inchangé (C3).

@@ -9,6 +9,15 @@
     "captured": "2026-08-26",
     "medium_of_origin": "editorial body-jewellery photograph, square-leaning social crop; destination: e-commerce website",
     "reference_image": "reference/resille.png",
+    "amendments": [
+      {
+        "date": "2026-08-26",
+        "by": "Nicolas (brief de sens) — ledger E0/E7",
+        "what": "subject of all imagery: classic, timeless pearl necklaces only — worn in number (layered strands, crossed sautoirs) to form the net; no sewn body harness, bracelet, torque, baroque pearls or pearls on lips; catalogue and editorial frames alike",
+        "unchanged": "the whole system — palette and coverage, type, space, signatures, bans, weird move, motion; soul.one_line kept as is: the net is now made of necklaces, the body stays the ground",
+        "prompt_md": "unchanged (2047 bytes); the subject rule lives in imagerie/BRIEFS.md and in every generation prompt"
+      }
+    ],
     "not_copied": [
       {
         "item": "the photograph itself",
@@ -96,6 +105,7 @@
     "edges": "photography square-cornered and full-bleed; interactive controls pill-shaped; nothing else rounded",
     "elevation": "UI casts nothing — depth by surface-tone shift only; inside photography, strands cast soft parallel shadows (single key, upper right)",
     "imagery": "allover body-landscape frames — no face, no studio ground; warm single key from upper right, and the light dies downward: the upper band is the brightest zone of the frame, the bottom quarter the darkest; whites always blushed; product pieces photographed on crushed ivory silk",
+    "imagery_subject": "classic pearl necklaces only (amendment 2026-08-26): round calibrated pearls on knotted silk; the net of the hero is several long necklaces worn crossed, the festoons of the worn frames are layered strands of increasing length; the scroll object is one necklace in six arrangements; clasps and any metal stay out of frame (no-metal ban); never a sewn harness, bracelet, torque, baroque pearl or pearl on lips",
     "iconography": "none — words and hairline rules do the work"
   },
 
@@ -250,10 +260,10 @@
 
   "secondary_sources": [
     { "tile": "213918 — B&W baroque necklace down a back", "detail": "a single strand may run alone across bare skin as a quiet variant; beads may be baroque" },
-    { "tile": "212846 / 213846 — macro pearls on lips", "detail": "macro tactility for texture close-ups: gloss micro-highlights, visible pores" },
+    { "tile": "212846 / 213846 — macro pearls on lips", "detail": "macro tactility for texture close-ups: gloss micro-highlights, visible pores", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" },
     { "tile": "213909 — loose pearls on a ceramic plate", "detail": "daylight still-life variant for product frames" },
-    { "tile": "213857 — pearl harness on a kneeling figure", "detail": "festoon stacks read at full-body distance; drop-shaped pendants exist in the family" },
-    { "tile": "213837 — strands mapping a face", "detail": "strand-lines may trace anatomy; kept narrow — the V2 identity is the net, not the meridian" }
+    { "tile": "213857 — pearl harness on a kneeling figure", "detail": "festoon stacks read at full-body distance; drop-shaped pendants exist in the family", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" },
+    { "tile": "213837 — strands mapping a face", "detail": "strand-lines may trace anatomy; kept narrow — the V2 identity is the net, not the meridian", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" }
   ],
 
   "ui_derivation": {
