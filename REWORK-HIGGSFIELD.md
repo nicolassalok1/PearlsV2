@@ -1,8 +1,9 @@
 # Pearls V2 — Plan de rework imagerie (Higgsfield)
 
-**Statut (2026-08-26) : étapes 0 → 5' livrées sur la branche `rework-higgsfield` — validation v2 entièrement verte sur
-les actifs réels (`site/qa/VALIDATION.md`, `validation/v2/`) ; clôture : retrait du pont `fetch-assets` (commit prêt
-sur `main` et sur la branche, à pousser par Nicolas).** Modèle : claude-fable-5. Solde Higgsfield après 3b : **138,95 cr**.
+**Statut (2026-08-26) : clos — étapes 0 → 5' livrées, validation v2 entièrement verte sur les actifs réels
+(`site/qa/VALIDATION.md`, `validation/v2/`), branche `rework-higgsfield` fusionnée dans `main` (`fcd9dcb`) et en
+production sur Vercel (projet `pearls-v2`, https://pearls-v2.vercel.app — déploiement automatique de `main`) ; pont
+`fetch-assets` retiré.** Modèle : claude-fable-5. Solde Higgsfield après 3b : **138,95 cr**.
 Livré — étape 0 : `structure/LEDGER.md` §E (E0–E8) · `CHAPTERS.md` · `MOTION.md` §1bis, §2bis · `resille/dna.json` amendé
 (`PROMPT.md` intact) · `imagerie/BRIEFS.md`. Étapes 1-3 (`imagerie/MANIFEST.md`) : fil F1-F6 + V1-V5 → 6 états et 150 frames
 webp en bande sur sable chrome (pas de PNG alpha : la bande est le sable, l'ombre est gardée) · H1 (+p, +m) et VH1 · M2p ·
