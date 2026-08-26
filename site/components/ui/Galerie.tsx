@@ -7,7 +7,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
 
-export default function Galerie({ vues }: { vues: { src: string; alt: string }[] }) {
+export default function Galerie({ vues }: { vues: { src: string; srcPetit?: string; alt: string }[] }) {
   const [ref, api] = useEmblaCarousel({ axis: "y" });
   const [actif, setActif] = useState(0);
 
@@ -29,7 +29,7 @@ export default function Galerie({ vues }: { vues: { src: string; alt: string }[]
       <div className="galerie-thumbs" role="tablist" aria-label="Vues de la pièce">
         {vues.map((v, i) => (
           <button key={v.src} role="tab" aria-current={i === actif} aria-label={v.alt} onClick={() => aller(i)}>
-            <img src={v.src} alt="" />
+            <img src={v.srcPetit ?? v.src} alt="" />
           </button>
         ))}
       </div>

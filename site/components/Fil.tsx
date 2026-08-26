@@ -1,5 +1,7 @@
 "use client";
 
+// @deprecated (26/08, E1) — remplacé par FilBande.tsx + lib/fil.ts (fil photographique, MOTION.md §1bis).
+// Conservé comme alias jusqu'en V3 ; plus importé nulle part.
 // L'objet-fil : UN rang de perles persistant, morphé entre 6 états au fil du scroll.
 // Scrub natif : lié à la position de scroll, aucune durée propre, jamais de hijack (MOTION.md §1).
 // La tresse (état 5) : un second fil s'entrelace, une seule fois par page (weird move DNA).

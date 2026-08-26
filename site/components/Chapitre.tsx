@@ -1,73 +1,48 @@
 "use client";
 
-// Un chapitre plein viewport : photo et voix sont DEUX boîtes séparées, jamais superposées.
-// Révélation à l'entrée (IntersectionObserver), échelonnée photo → voix → labels (MOTION.md §2).
+// Chapitre en flux (prefers-reduced-motion — MOTION.md §5) : la page complète en statique.
+// Photo et voix sont DEUX boîtes séparées ; entre elles, la bande du fil porte l'état du chapitre
+// (un webp, aucune séquence chargée, aucune vidéo). Aucune révélation, aucun scrub.
+// Évolution 26/08 : remplace le SVG FilStatique (déprécié, conservé jusqu'en V3).
 
-import { useEffect, useRef, useState } from "react";
-import FilStatique from "./FilStatique";
+import PhotoChapitre from "./PhotoChapitre";
+import { cheminEtat } from "@/lib/fil";
 
 type Props = {
   id: string;
-  image?: { src: string; alt: string };
+  nom: string;
+  photo?: { base: string; alt: string; srcDesktop?: string };
   voix: string;
   labels?: string[];
-  etatFil?: number; // pour prefers-reduced-motion : l'état statique du fil de ce chapitre
+  etatFil: number; // l'état du fil de ce chapitre (0..5)
   children?: React.ReactNode;
+  bas?: React.ReactNode;
 };
 
-export default function Chapitre({ id, image, voix, labels, etatFil, children }: Props) {
-  const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [reduit, setReduit] = useState(false);
-
-  useEffect(() => {
-    setReduit(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
+export default function Chapitre({ id, nom, photo, voix, labels, etatFil, children, bas }: Props) {
   return (
-    <section ref={ref} id={id} className="chapitre" aria-label={voix}>
-      {image ? (
-        <div className={`chapitre-photo reveal ${visible ? "est-visible" : ""}`}>
-          <img src={image.src} alt={image.alt} />
-          {reduit && etatFil !== undefined ? <FilStatique etat={etatFil} /> : null}
+    <section id={id} className="chapitre" aria-label={nom}>
+      {photo ? (
+        <div className="chapitre-photo">
+          <PhotoChapitre base={photo.base} alt={photo.alt} srcDesktop={photo.srcDesktop} />
         </div>
       ) : (
-        <div className="chapitre-chrome col">
-          {reduit && etatFil !== undefined ? <FilStatique etat={etatFil} /> : null}
-          {children}
-        </div>
+        <div className="chapitre-chrome col">{children}</div>
       )}
+      <div className="fil-bande fil-bande-statique" aria-hidden="true" data-fil-bande>
+        <img src={cheminEtat(etatFil)} alt="" />
+      </div>
       <div className="chapitre-voix">
         <div className="col chapitre-voix-inner">
-          <p
-            className={`reveal ${visible ? "est-visible" : ""}`}
-            style={{ transitionDelay: reduit ? undefined : "120ms" }}
-          >
-            {voix}
-          </p>
+          <p>{voix}</p>
           {labels && labels.length > 0 ? (
-            <div
-              className={`labels t-caption reveal ${visible ? "est-visible" : ""}`}
-              style={{ transitionDelay: reduit ? undefined : "240ms" }}
-            >
+            <div className="labels t-caption">
               {labels.map((l) => (
                 <span key={l}>{l}</span>
               ))}
             </div>
           ) : null}
+          {bas}
         </div>
       </div>
     </section>

@@ -130,24 +130,141 @@ legend {
   border-top: var(--hairline-w) solid var(--hairline);
 }
 
-/* ——— Chapitres (plein viewport, photo et voix : deux boîtes séparées, jamais superposées) ——— */
+/* ——— Géométrie de la scène (E2) : zone haute / bande du fil / zone basse, à hauteur constante ——— */
+:root {
+  --fil-h: min(23.6vw, 34svh);                 /* bande = 42 % d'une frame 16:9, plafonnée */
+  --fil-zoom: 1;
+  --bas-h: clamp(4.5rem, 12svh, 7rem);
+  --haut-h: calc(100svh - var(--header-h, 0px) - var(--fil-h) - var(--bas-h));
+}
+@media (max-width: 48rem) {
+  :root {
+    --fil-h: min(37.8vw, 30svh);               /* mobile : le centre de la frame, ×1.6 */
+    --fil-zoom: 1.6;
+  }
+}
+
+/* ——— Récit en scène : pistes de scroll + scène sticky (Recit.tsx) ——— */
+.recit {
+  position: relative;
+}
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ground);
+}
+.piste {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200svh;
+  pointer-events: none;
+}
+.cadre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--haut-h) var(--fil-h) var(--bas-h);
+  padding-top: var(--header-h, 0px);
+  opacity: 0;
+  visibility: hidden;
+}
+.cadre:first-of-type {
+  opacity: 1;             /* avant hydratation : le premier chapitre est visible */
+  visibility: visible;
+}
+.cadre-haut {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 100%;   /* piste définie : les médias en pourcentage de hauteur s'y ajustent */
+  align-items: center;
+  justify-items: stretch;
+}
+.cadre-bande {
+  /* réservée au fil : toujours vide (E2) */
+}
+.cadre-bas {
+  display: grid;
+  align-content: center;
+  min-height: 0;
+}
+.cadre-haut > picture {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  text-align: center;
+}
+.cadre-haut picture > img,
+.cadre-haut video.cadre-media {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  justify-self: center;
+  object-fit: contain;        /* le 16:9 entier, ajusté à la hauteur : jamais de recadrage CSS (E5) */
+}
+
+/* ——— La bande du fil (FilBande.tsx / Chapitre.tsx statique) ——— */
+.fil-bande {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h, 0px) + var(--haut-h));
+  height: var(--fil-h);
+  background: var(--ground);
+  overflow: hidden;
+  pointer-events: none;
+}
+.fil-bande canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fil-bande-statique {
+  position: relative;
+  top: auto;
+}
+.fil-bande-statique img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--fil-zoom));
+  transform-origin: center;
+}
+
+/* ——— Chapitres en flux (prefers-reduced-motion : la page complète en statique) ——— */
 .chapitre {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto var(--fil-h) auto;
   padding-top: var(--header-h, 0px);
 }
 .chapitre-photo {
   position: relative;
-  overflow: hidden;
-  background: var(--sienna);
+  height: var(--haut-h);
+  display: grid;
+  grid-template-rows: 100%;
+  align-items: center;
+  justify-items: center;
+  background: var(--ground);
 }
-.chapitre-photo > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+.chapitre-photo > picture {
+  display: block;
   height: 100%;
-  object-fit: cover; /* pleine largeur, jamais de radius sur la photographie */
+  min-height: 0;
+}
+.chapitre-photo img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
 }
 .chapitre-voix {
   background: var(--ground);
@@ -165,23 +282,46 @@ legend {
   display: flex;
   gap: var(--s4);
 }
+.voix-tete {
+  margin-bottom: var(--s2);
+}
 
 .chapitre-chrome {
   position: relative;
-  min-height: 100svh;
   display: grid;
   align-content: center;
   gap: var(--section-gap);
   padding-block: var(--section-gap);
-  padding-top: calc(var(--header-h, 0px) + var(--section-gap));
   background: var(--ground);
 }
 .chapitre-chrome > * {
   position: relative;
 }
-.chapitre-chrome > .fil-statique {
-  position: absolute;
-  opacity: 0.45;
+
+/* grilles à 4 (ch-3 stills, ch-5 confiance) : une rangée sur desktop, 2×2 sous 48rem */
+.grille-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+}
+@media (max-width: 48rem) {
+  .grille-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s2);
+  }
+}
+.cadre-haut .grille-stills .still img {
+  max-height: calc(var(--haut-h) - 7.5rem);
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 48rem) {
+  .cadre-haut .grille-stills .still img {
+    max-height: calc((var(--haut-h) - 9rem) / 2);
+  }
+}
+.champ-inline {
+  max-width: 28rem;
 }
 
 /* révélation à l'entrée de chapitre : opacity + settle ≤4% (déclenchée, 700ms) */
@@ -272,7 +412,7 @@ legend {
   background: var(--sienna);
 }
 
-/* ——— Fil (objet-fil) ——— */
+/* ——— Fil SVG (Fil.tsx / FilStatique.tsx) — @deprecated 26/08, alias conservés jusqu'en V3 ——— */
 .fil {
   position: fixed;
   inset: 0;

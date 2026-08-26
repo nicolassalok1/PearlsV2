@@ -1,3 +1,4 @@
+// @deprecated (26/08, E1) — remplacé par Chapitre.tsx (bande statique webp). Conservé jusqu'en V3.
 // Version statique du fil, rendue par chapitre sous prefers-reduced-motion :
 // la page complète en statique — chaque chapitre montre l'état final de son fil (MOTION.md §5).
 import { catmullRomPath, ETATS, INVITE } from "./Fil";
