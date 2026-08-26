@@ -1,18 +1,25 @@
-# Pearls V2 — site (Stage 4)
+# Pearls — site (V3)
 
-Next.js 15 · App Router · zéro literal visuel dans les composants : tout vient de
-`app/tokens.css` + `lib/motion-tokens.ts`, générés depuis `resille/dna.json` (source unique).
+Next.js 15 · App Router · TypeScript · CSS natif. Aucune bibliothèque UI, pas de Tailwind.
 
 ```bash
 npm install
-npm run build     # régénère les tokens depuis ../resille/dna.json puis build
-npm start
+npm run build      # régénère app/tokens.css depuis ../resille/dna.json puis next build
+npm start          # ou : qa/serve.sh (build + serveur :3100)
+PLAYWRIGHT_MODULE=<chemin> npm run qa   # QA sur le rendu réel (Playwright installé globalement ou npm i -D playwright) → qa/RAPPORT.md, qa/shots/
+npm run lint:css   # 0 box-shadow, 0 gradient, 0 border-radius > 0 dans le CSS livré
 ```
 
-- `npm run tokens` — régénère seulement les tokens (à relancer si `dna.json` évolue).
-- QA Stage 5 : `python qa/qa.py` (serveur sur :3100 requis) — texte-sur-photo aux arrêts
-  0/25/50/75/100 % de chaque chapitre, audit wheel, cadence de frames, reduced-motion.
-- Typo : PP Neue Montreal (licence à poser) ; substitut de rendu temporaire InterVariable 350
-  (voir `components/MANIFEST.md`, notes de migration).
-- Imagerie : générée (Higgsfield Soul 2.0 / Nano Banana Pro), validée par `resille/tools/check.py` ;
-  les photos du moodboard ne sont jamais shippées.
+- **Look** : `app/tokens.css` est généré depuis la DNA (`resille/dna.json`, look seulement). Les composants
+  consomment les tokens ; `app/globals.css` est la feuille unique.
+- **Structure** : `../design/VERROU.md` (refero-design). Chaque composant cite sa source en tête de fichier.
+- **Contenu** : `content/pieces.ts` (quatre pièces — noms, longueurs, calibres, prix = gabarits à confirmer),
+  `content/site.ts` (textes de confiance, coordonnées).
+- **Fontes** : Bodoni Moda (display) et Hanken Grotesk (texte) via `next/font/google`, auto-hébergées au build.
+- **Images** : servies telles quelles (`images.unoptimized`), déjà exportées aux tailles validées par `check.py`.
+- **Panier / commande** : état côté client (`localStorage` / `sessionStorage`), aucun prestataire de paiement
+  (périmètre V3-preview).
+- **QA** (`qa/qa.mjs`) : 3 viewports × 6 routes — erreurs JS, tresse unique, images dimensionnées, capitales
+  ≤ 12 px, fontes, poids critique, ratio display/corps, contraste du texte sur photo, fil (coût de dessin par
+  frame, tresse à l'arrivée, hauteur ≤ 14 %), reduced-motion, flux d'achat complet, `check.py` v2 sur chaque
+  premier écran, lint CSS.

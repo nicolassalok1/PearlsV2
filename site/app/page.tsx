@@ -1,198 +1,54 @@
-"use client";
-
-// L'accueil : le récit en 6 chapitres (CHAPTERS.md + amendement 26/08).
-// Scène sticky + bande réservée du fil (Recit) ; sous prefers-reduced-motion : la page en flux, statique.
-
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import Recit, { type ChapitreDef } from "@/components/Recit";
-import RailPerles from "@/components/RailPerles";
-import Chapitre from "@/components/Chapitre";
-import PhotoChapitre from "@/components/PhotoChapitre";
-import SatinStill from "@/components/SatinStill";
-import { PIECES } from "@/lib/pieces";
+import { Hero } from "@/components/Hero";
+import { PieceTile } from "@/components/PieceTile";
+import { FilBand } from "@/components/fil/FilBand";
+import { Campaign } from "@/components/Campaign";
+import { Trust } from "@/components/Trust";
+import { Reveal } from "@/components/Reveal";
+import { pieces } from "@/content/pieces";
 
-const CHAPITRES = [
-  { id: "ch-1", nom: "Le fil" },
-  { id: "ch-2", nom: "La matière" },
-  { id: "ch-3", nom: "Les pièces" },
-  { id: "ch-4", nom: "Le porté" },
-  { id: "ch-5", nom: "La confiance" },
-  { id: "ch-6", nom: "La boutique" },
-];
-
-const PHOTOS = {
-  hero: { base: "hero-net", alt: "Sautoirs de perles classiques portés croisés sur un dos nu, en filet" },
-  macro: { base: "macro-nacre", srcDesktop: "/img/rework/macro-nacre.webp" /* export webp (q86) du carré 1536² validé au run 1, /img/macro-nacre.jpg conservé */, alt: "Macro d'un rang de perles posé sur la peau, nœuds de soie visibles" },
-  porte: { base: "porte-festons", alt: "Rangs de perles classiques superposés en festons sur les épaules" },
-};
-
-function Voix({ texte, labels }: { texte: string; labels?: string[] }) {
+export default function Home() {
   return (
-    <div className="col chapitre-voix-inner">
-      <p>{texte}</p>
-      {labels && labels.length > 0 ? (
-        <div className="labels t-caption">
-          {labels.map((l) => (
-            <span key={l}>{l}</span>
-          ))}
+    <>
+      <Hero />
+
+      {/* La collection — deux par rangée, l'image puis le nom (YSL), à grande échelle */}
+      <section className="section wrap" aria-labelledby="collection-title">
+        <div className="section__head">
+          <h2 id="collection-title" className="label">La collection · quatre longueurs</h2>
+          <Link className="link link--label" href="/collection">Tout voir</Link>
         </div>
-      ) : null}
-    </div>
-  );
-}
+        <Reveal className="pieces" as="div">
+          {pieces.map((p, i) => <PieceTile key={p.slug} piece={p} eager={i < 2} />)}
+        </Reveal>
+      </section>
 
-function Confiance() {
-  return (
-    <div className="col grille-4">
-      <div>
-        <h2>Matières &amp; entretien</h2>
-        <p>
-          Perles d&rsquo;eau douce choisies une à une, nouées main sur soie. Chaque pièce part avec son
-          étui et sa fiche d&rsquo;entretien.
-        </p>
-      </div>
-      <div>
-        <h2>Retours 30 jours</h2>
-        <p>Trente jours pour vivre avec la pièce. Retour simple, remboursement complet, sans justification.</p>
-      </div>
-      <div>
-        <h2>Paiement sécurisé</h2>
-        <p>Carte, virement ou paiement en trois fois. Les données ne quittent jamais le prestataire.</p>
-      </div>
-      <div>
-        <h2>Ateliers</h2>
-        <p>Nouage et re-nouage dans notre atelier. Une pièce se garde longtemps quand on l&rsquo;entretient.</p>
-      </div>
-    </div>
-  );
-}
+      {/* Le fil, une fois : séparateur scrubbé, la tresse à l'arrivée */}
+      <FilBand />
 
-function Newsletter() {
-  return (
-    <form className="col champ champ-inline" onSubmit={(e) => e.preventDefault()}>
-      <label className="t-caption" htmlFor="nl">
-        Recevoir les nouvelles pièces, rien d&rsquo;autre
-      </label>
-      <input id="nl" type="email" name="email" autoComplete="email" placeholder="adresse@exemple.fr" />
-    </form>
-  );
-}
-
-function Pieces({ charger = true }: { charger?: boolean }) {
-  return (
-    <div className="col">
-      <p className="voix-tete">Quatre pièces, une seule matière.</p>
-      <div className="grille-4 grille-stills">
-        {PIECES.map((p) => (
-          <SatinStill key={p.slug} piece={p} sizes="(max-width: 48rem) 40vw, 20vw" compact charger={charger} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Boutique() {
-  return (
-    <div className="col">
-      <p className="t-display">Voir les collections</p>
-      <p style={{ marginTop: "var(--s2)" }}>
-        <Link className="pill pill-solid" href="/collections">
-          Entrer dans la boutique
-        </Link>
-      </p>
-    </div>
-  );
-}
-
-const SCENE: ChapitreDef[] = [
-  {
-    ...CHAPITRES[0],
-    haut: ({ desktop, proche }) => <PhotoChapitre {...PHOTOS.hero} video desktop={desktop} charger={proche} />,
-    bas: <Voix texte="Un filet de perles, porté comme un vêtement." labels={["Pearls", "Rangs noués main"]} />,
-  },
-  {
-    ...CHAPITRES[1],
-    haut: ({ proche }) => <PhotoChapitre {...PHOTOS.macro} charger={proche} />,
-    bas: <Voix texte="La nacre tient chaud à la peau." labels={["Eau douce", "Lustre profond", "Calibre choisi"]} />,
-  },
-  {
-    ...CHAPITRES[2],
-    haut: ({ proche }) => <Pieces charger={proche} />,
-    bas: (
-      <div className="col chapitre-voix-inner">
-        <Link href="/collections">Toutes les pièces</Link>
-      </div>
-    ),
-  },
-  {
-    ...CHAPITRES[3],
-    haut: ({ desktop, proche }) => <PhotoChapitre {...PHOTOS.porte} video desktop={desktop} charger={proche} />,
-    bas: <Voix texte="Le rang suit le corps, sans le tenir." />,
-  },
-  {
-    ...CHAPITRES[4],
-    haut: () => <Confiance />,
-    bas: <Voix texte="Ce qui est promis est tenu." />,
-  },
-  {
-    ...CHAPITRES[5],
-    haut: () => <Boutique />,
-    bas: <Newsletter />,
-  },
-];
-
-export default function Accueil() {
-  // La scène est le rendu nominal (et le HTML servi) ; le flux statique la remplace dès que la
-  // préférence reduced-motion est connue (MOTION.md §5).
-  const [reduit, setReduit] = useState(false);
-  const [actif, setActif] = useState(0);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduit(mq.matches);
-    const maj = () => setReduit(mq.matches);
-    mq.addEventListener("change", maj);
-    return () => mq.removeEventListener("change", maj);
-  }, []);
-  const surActif = useCallback((k: number) => setActif(k), []);
-
-  return (
-    <main>
-      {reduit ? (
-        <>
-          <RailPerles chapitres={CHAPITRES} />
-          <Chapitre id="ch-1" nom="Le fil" photo={PHOTOS.hero} voix="Un filet de perles, porté comme un vêtement." labels={["Pearls", "Rangs noués main"]} etatFil={0} />
-          <Chapitre id="ch-2" nom="La matière" photo={PHOTOS.macro} voix="La nacre tient chaud à la peau." labels={["Eau douce", "Lustre profond", "Calibre choisi"]} etatFil={1} />
-          <Chapitre id="ch-3" nom="Les pièces" voix="Quatre pièces, une seule matière." etatFil={2}>
-            <div className="grille">
-              {PIECES.map((p) => (
-                <SatinStill key={p.slug} piece={p} />
-              ))}
-            </div>
-          </Chapitre>
-          <Chapitre id="ch-4" nom="Le porté" photo={PHOTOS.porte} voix="Le rang suit le corps, sans le tenir." etatFil={3} />
-          <Chapitre id="ch-5" nom="La confiance" voix="Ce qui est promis est tenu." etatFil={4}>
-            <Confiance />
-          </Chapitre>
-          <Chapitre id="ch-6" nom="La boutique" voix="Les pièces sont là." etatFil={5} bas={<Newsletter />}>
-            <Boutique />
-          </Chapitre>
-        </>
-      ) : (
-        <>
-          <RailPerles chapitres={CHAPITRES} actif={actif} />
-          <Recit chapitres={SCENE} onActif={surActif} />
-        </>
-      )}
-
-      <footer className="mentions">
-        <div className="col t-caption" style={{ display: "flex", gap: "var(--s4)", flexWrap: "wrap" }}>
-          <span>Pearls</span>
-          <span>Mentions légales</span>
-          <span>CGV</span>
-          <span>Contact</span>
+      {/* Matière — bloc immersif / panneau typographique (YSL), filets (Aesop) */}
+      <section className="split" aria-labelledby="nacre-title">
+        <div className="split__media">
+          <img src="/img/rework/macro-nacre.webp" width={1536} height={1536} alt="Un rang de perles en gros plan : nacre blanche blushée par la peau" loading="lazy" />
         </div>
-      </footer>
-    </main>
+        <Reveal className="split__panel" as="div">
+          <h2 id="nacre-title" className="title">Nacre</h2>
+          <div className="list-lines prose">
+            <p>Perles rondes, calibrées à un demi-millimètre près.</p>
+            <p>Nacre blanche, blushée par la peau qu'elle reflète.</p>
+            <p>Soie nouée entre chaque perle. Un nœud, une perle.</p>
+          </div>
+          <Link className="link link--label" href="/matieres" style={{ justifySelf: "start" }}>Matières</Link>
+        </Reveal>
+      </section>
+
+      {/* Porté — bloc campagne */}
+      <Campaign />
+
+      {/* Confiance — triade Aesop */}
+      <section className="section wrap" aria-label="Livraison, paiement, conseil">
+        <Reveal as="div"><Trust /></Reveal>
+      </section>
+    </>
   );
 }

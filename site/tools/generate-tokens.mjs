@@ -1,91 +1,84 @@
-// Pearls V2 — source unique de tokens, générée depuis ../resille/dna.json (ou ./dna.json en fallback).
-// Règle du pipeline : aucun literal visuel dans le code composant — tout passe par ces variables.
-// Renommages : via alias dépréciés + note de migration, jamais par écrasement.
+// Génère app/tokens.css depuis ../resille/dna.json (source unique du look).
+// La mise en page (grille, espaces, tailles de sections) n'est PAS ici : elle vit
+// dans les composants, gouvernée par design/VERROU.md (refero-design).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const candidates = [join(here, "../../resille/dna.json"), join(here, "../dna.json")];
-const dnaPath = candidates.find((p) => existsSync(p));
-if (!dnaPath) throw new Error("dna.json introuvable (resille/dna.json)");
+const dnaPath = join(here, "..", "..", "resille", "dna.json");
+if (!existsSync(dnaPath)) {
+  // Build hors dépôt complet (ex. Vercel sans les fichiers hors root) : on garde le tokens.css versionné.
+  console.log("resille/dna.json absent — tokens.css versionné conservé");
+  process.exit(0);
+}
 const dna = JSON.parse(readFileSync(dnaPath, "utf8"));
 
-const c = Object.fromEntries(dna.palette.colors.map((x) => [x.role, x.hex]));
-const ui = dna.ui_derivation ?? {};
-const m = dna.motion ?? {};
+const hex = (role) => dna.palette.colors.find((c) => c.role === role)?.hex;
+const rgb = (h) => {
+  const n = parseInt(h.slice(1), 16);
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+};
 
-const css = `/* GÉNÉRÉ par tools/generate-tokens.mjs depuis ${dnaPath.includes("resille") ? "resille/dna.json" : "dna.json"} — ne pas éditer à la main. */
+const sand = "#f2e7dd"; // ui_derivation.chrome_ground
+const ink = "#2b1408"; // ui_derivation.ink
+const sienna = hex("sienna");
+
+const css = `/* Généré par tools/generate-tokens.mjs depuis resille/dna.json — ne pas éditer à la main.
+   Version DNA : ${dna.meta.version} */
 :root {
-  /* Monde photographique (DNA Résille) */
-  --amber: ${c["amber"]};
-  --sienna: ${c["sienna"]};
-  --sunlit: ${c["sunlit"]};
-  --nacre: ${c["nacre"]};
-  --blush: ${c["blush"]};
-  --void: ${c["void"]};
-  --silk: ${c["silk"]};
+  /* palette mesurée (imagerie) */
+  --amber: ${hex("amber")};
+  --sienna: ${sienna};
+  --sunlit: ${hex("sunlit")};
+  --nacre: ${hex("nacre")};
+  --blush: ${hex("blush")};
+  --void: ${hex("void")};
+  --silk: ${hex("silk")};
 
-  /* Chrome UI (ui_derivation — dérivé, jamais de photo dans le chrome) */
-  --ground: #f2e7dd;            /* sand nacre : nacre +4% lum, désaturée */
-  --ink: #2b1408;               /* espresso : sienna approfondie, jamais #000 */
-  --hairline: rgba(124, 62, 29, 0.25); /* sienna 25% */
-  --surface-shift: #ece0d4;     /* profondeur par ton de surface (~3% lum), zéro ombre */
-  --veil: rgba(43, 20, 8, 0.32);/* voile du tiroir : encre en opacité, pas de noir */
+  /* chrome dérivé (ui_derivation) */
+  --sand: ${sand};
+  --ink: ${ink};
+  --ink-rgb: ${rgb(ink)};
+  --ink-2: rgba(${rgb(ink)}, 0.62);
+  --hair: rgba(${rgb(sienna)}, 0.25);
+  --line: rgba(${rgb(ink)}, 0.35);
+  --focus: ${sienna};
 
-  /* Typographie — 1 famille, 1 graisse, hiérarchie par la taille seule */
-  --font: "PP Neue Montreal", "Neue Haas Grotesk", "Helvetica Neue", "Inter Variable", Arial, sans-serif;
-  --w: 350;
-  --t-caption: calc(var(--t-body) * ${dna.type.scale.steps[0]});
-  --t-body: clamp(0.95rem, 0.85rem + 0.3vw, 1.125rem);
-  --t-display: calc(var(--t-body) * ${dna.type.scale.display_to_body_ratio});
-  --leading: 1.5;
-  --tracking-display: -0.01em;
+  /* type — rôles fixés par la DNA v2 */
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --fs-label: 12px;
+  --fs-body: 15px;
+  --fs-price: 20px;
+  --fs-name-tile: 40px;
+  --fs-name: 64px;
+  --fs-title: 96px;
+  --fs-mast: clamp(88px, 12.5vw, 168px);
+  --lh-body: 1.55;
+  --track-caps: 0.12em;
+  --track-display: -0.012em;
 
-  /* Espace — colonne 83%, marge 8.5%, pas 1:2:4 */
-  --margin: 8.5vw;
-  --col: 83vw;
-  --col-max: 75rem;             /* page 1200px du squelette chrome */
-  --s1: clamp(0.5rem, 0.9vw, 0.8rem);
-  --s2: calc(var(--s1) * 2);
-  --s4: calc(var(--s1) * 4);
-  --section-gap: clamp(3.5rem, 6.5vw, 5.9rem); /* ≈7.8% de la colonne */
+  /* motion — feel DNA, timings refero motion.md */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Formes — la pilule est le SEUL radius du système (squelette chrome) */
-  --radius-pill: 999px;
-  --hairline-w: 0.5px;
-
-  /* Motion (DNA : durées & easing — refero ne décide que quoi/quand) */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-control: 200ms;      /* hover / contrôles */
-  --motion-reveal: 700ms;       /* révélations, tiroir */
-  --motion-cross: 900ms;        /* crossfade photo */
-
-  /* Fil — échelles de perles (Ø en % du cadre : 1.7 / 2.6 / 4.2) */
-  --bead-s: 1.7;
-  --bead-m: 2.6;
-  --bead-l: 4.2;
+  /* interdits rendus mécaniques : radius 0, aucune ombre */
+  --radius: 0;
 }
-
-/* Alias dépréciés (migration depuis le squelette chrome V1) — à retirer en V3 */
-:root {
-  --bg: var(--ground);          /* @deprecated → --ground */
-  --fg: var(--ink);             /* @deprecated → --ink */
-  --accent: var(--ink);         /* @deprecated : Résille n'a AUCUN accent chromatique ;
-                                   l'ancien rôle accent retombe sur l'encre. */
+@media (max-width: 900px) {
+  :root { --fs-name: 48px; --fs-title: 64px; --fs-name-tile: 32px; }
+}
+@media (max-width: 600px) {
+  :root { --fs-name: 44px; --fs-title: 56px; --fs-name-tile: 30px; --fs-price: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
 }
 `;
 
-writeFileSync(join(here, "../app/tokens.css"), css);
-
-// Tokens motion côté JS (même source) — consommés par le tiroir et le fil.
-const ts = `// GÉNÉRÉ par tools/generate-tokens.mjs depuis dna.json — ne pas éditer à la main.
-// DNA Résille · motion : une seule famille d'easing, zéro spring.
-export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-export const CONTROL_S = 0.2;   // hover / contrôles (200ms)
-export const REVEAL_S = 0.7;    // révélations, tiroir (700ms)
-export const CROSS_S = 0.9;     // crossfade photo (900ms)
-export const BEADS = { s: ${dna.signatures ? 1.7 : 1.7}, m: 2.6, l: 4.2 }; // Ø en % du cadre
-`;
-writeFileSync(join(here, "../lib/motion-tokens.ts"), ts);
-console.log("tokens.css + lib/motion-tokens.ts écrits depuis", dnaPath);
+writeFileSync(join(here, "..", "app", "tokens.css"), css);
+console.log("tokens.css écrit depuis resille/dna.json v" + dna.meta.version);

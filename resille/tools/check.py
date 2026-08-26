@@ -25,10 +25,12 @@ CHECKERS
   coverage_min      role, min_pct
   palette_fidelity  min_pct, tol         share of pixels close to ANY declared colour
   mass_match        min_score            squint test against reference/, 0-1
-  contrast_min      min_range            p95 - p05 luminance, out of 255
+  contrast_min      min_range, exclude_ground, min_photo_pct   p95 - p05 luminance, out of 255 (optionally on non-ground pixels)
   margin_range      min_pct, max_pct     content inset on all four edges
   ink_coverage      min_pct, max_pct     share of canvas that is not ground
   aspect            ratio, tol
+  pure_poles        max_pct, tol         share of pixels at pure #fff / #000, each capped
+  hue_axis          center, tol_deg, min_chroma, max_pct   chromatic pixels off the hue axis
 
 Needs: pillow, numpy.
 """
@@ -151,8 +153,20 @@ def mass_match(ctx, min_score=0.6, **_):
                                 f"floor {min_score}")
 
 
-def contrast_min(ctx, min_range, **_):
-    l = _lum(ctx["arr"])
+def contrast_min(ctx, min_range, exclude_ground=None, ground_tol=10, min_photo_pct=15, **_):
+    """p95 - p05 luminance. With exclude_ground='#hex', pixels near that chrome ground are left out so the
+    test measures the photography, not the empty sand around it; a frame with under min_photo_pct of
+    non-ground pixels is a chrome frame — text contrast there is a token property (ink on sand 14:1)."""
+    arr = ctx["arr"]
+    l = _lum(arr)
+    if exclude_ground:
+        keep = ~_near(arr, _hex_to_rgb(exclude_ground), ground_tol)
+        photo_pct = 100 * float(keep.mean())
+        if photo_pct < min_photo_pct:
+            return True, f"chrome frame ({100 - photo_pct:.0f}% ground) — not applicable, ink/sand contrast holds by token"
+        l = l[keep]
+        rng = float(np.percentile(l, 95) - np.percentile(l, 5))
+        return rng >= min_range, f"luminance range {rng:.0f} of 255 on the {photo_pct:.0f}% non-ground pixels, floor {min_range}"
     rng = float(np.percentile(l, 95) - np.percentile(l, 5))
     return rng >= min_range, f"luminance range {rng:.0f} of 255, floor {min_range}"
 
@@ -181,6 +195,36 @@ def aspect(ctx, ratio, tol=0.02, **_):
     return abs(a - ratio) <= tol, f"aspect {a:.3f}, expected {ratio} +/- {tol}"
 
 
+def pure_poles(ctx, max_pct=1.0, tol=6, **_):
+    """Share of pixels within tol of pure white and pure black — each must stay under max_pct."""
+    arr = ctx["arr"]
+    white = 100 * float(_near(arr, (255, 255, 255), tol).mean())
+    black = 100 * float(_near(arr, (0, 0, 0), tol).mean())
+    ok = white <= max_pct and black <= max_pct
+    return ok, f"#fff {white:.2f}% · #000 {black:.2f}%, cap {max_pct}% each"
+
+
+def hue_axis(ctx, center=24, tol_deg=18, min_chroma=0.10, max_pct=1.0, **_):
+    """Share of chromatic pixels whose hue falls outside center +/- tol_deg (degrees, HSV).
+    Low-chroma pixels (greys, near-whites, near-blacks) are exempt: they carry no hue."""
+    arr = ctx["arr"].astype(float) / 255.0
+    r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+    mx = arr.max(axis=2); mn = arr.min(axis=2); delta = mx - mn
+    chroma = np.where(mx > 0, delta / np.maximum(mx, 1e-6), 0.0)
+    h = np.zeros_like(mx)
+    m = delta > 1e-6
+    rm = m & (mx == r); gm = m & (mx == g) & ~rm; bm = m & ~rm & ~gm
+    h[rm] = (60 * ((g[rm] - b[rm]) / delta[rm])) % 360
+    h[gm] = 60 * ((b[gm] - r[gm]) / delta[gm]) + 120
+    h[bm] = 60 * ((r[bm] - g[bm]) / delta[bm]) + 240
+    dist = np.abs(((h - center + 180) % 360) - 180)
+    chromatic = chroma >= min_chroma
+    off = chromatic & (dist > tol_deg)
+    pct = 100 * float(off.mean())
+    return pct <= max_pct, (f"{pct:.2f}% of pixels carry a hue outside {center}°±{tol_deg}° "
+                            f"(chroma ≥ {min_chroma}), cap {max_pct}%")
+
+
 CHECKERS = {
     "coverage_max": coverage_max,
     "coverage_min": coverage_min,
@@ -190,6 +234,8 @@ CHECKERS = {
     "margin_range": margin_range,
     "ink_coverage": ink_coverage,
     "aspect": aspect,
+    "pure_poles": pure_poles,
+    "hue_axis": hue_axis,
 }
 
 

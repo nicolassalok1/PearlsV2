@@ -1,6 +1,7 @@
-/* GÉNÉRÉ par tools/generate-tokens.mjs depuis dna.json — ne pas éditer à la main. */
+/* Généré par tools/generate-tokens.mjs depuis resille/dna.json — ne pas éditer à la main.
+   Version DNA : 2 (2026-08-26) — look-only */
 :root {
-  /* Monde photographique (DNA Résille) */
+  /* palette mesurée (imagerie) */
   --amber: #b06d45;
   --sienna: #7c3e1d;
   --sunlit: #d5925f;
@@ -9,51 +10,45 @@
   --void: #1a0e07;
   --silk: #c8b2a4;
 
-  /* Chrome UI (ui_derivation — dérivé, jamais de photo dans le chrome) */
-  --ground: #f2e7dd;            /* sand nacre : nacre +4% lum, désaturée */
-  --ink: #2b1408;               /* espresso : sienna approfondie, jamais #000 */
-  --hairline: rgba(124, 62, 29, 0.25); /* sienna 25% */
-  --surface-shift: #ece0d4;     /* profondeur par ton de surface (~3% lum), zéro ombre */
-  --veil: rgba(43, 20, 8, 0.32);/* voile du tiroir : encre en opacité, pas de noir */
+  /* chrome dérivé (ui_derivation) */
+  --sand: #f2e7dd;
+  --ink: #2b1408;
+  --ink-rgb: 43, 20, 8;
+  --ink-2: rgba(43, 20, 8, 0.62);
+  --hair: rgba(124, 62, 29, 0.25);
+  --line: rgba(43, 20, 8, 0.35);
+  --focus: #7c3e1d;
 
-  /* Typographie — 1 famille, 1 graisse, hiérarchie par la taille seule */
-  --font: "PP Neue Montreal", "Neue Haas Grotesk", "Helvetica Neue", "Inter Variable", Arial, sans-serif;
-  --w: 350;
-  --t-caption: calc(var(--t-body) * 0.82);
-  --t-body: clamp(0.95rem, 0.85rem + 0.3vw, 1.125rem);
-  --t-display: calc(var(--t-body) * 1.7);
-  --leading: 1.5;
-  --tracking-display: -0.01em;
+  /* type — rôles fixés par la DNA v2 */
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --fs-label: 12px;
+  --fs-body: 15px;
+  --fs-price: 20px;
+  --fs-name-tile: 40px;
+  --fs-name: 64px;
+  --fs-title: 96px;
+  --fs-mast: clamp(88px, 12.5vw, 168px);
+  --lh-body: 1.55;
+  --track-caps: 0.12em;
+  --track-display: -0.012em;
 
-  /* Espace — colonne 83%, marge 8.5%, pas 1:2:4 */
-  --margin: 8.5vw;
-  --col: 83vw;
-  --col-max: 75rem;             /* page 1200px du squelette chrome */
-  --s1: clamp(0.5rem, 0.9vw, 0.8rem);
-  --s2: calc(var(--s1) * 2);
-  --s4: calc(var(--s1) * 4);
-  --section-gap: clamp(3.5rem, 6.5vw, 5.9rem); /* ≈7.8% de la colonne */
+  /* motion — feel DNA, timings refero motion.md */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Formes — la pilule est le SEUL radius du système (squelette chrome) */
-  --radius-pill: 999px;
-  --hairline-w: 0.5px;
-
-  /* Motion (DNA : durées & easing — refero ne décide que quoi/quand) */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-control: 200ms;      /* hover / contrôles */
-  --motion-reveal: 700ms;       /* révélations, tiroir */
-  --motion-cross: 900ms;        /* crossfade photo */
-
-  /* Fil — échelles de perles (Ø en % du cadre : 1.7 / 2.6 / 4.2) */
-  --bead-s: 1.7;
-  --bead-m: 2.6;
-  --bead-l: 4.2;
+  /* interdits rendus mécaniques : radius 0, aucune ombre */
+  --radius: 0;
 }
-
-/* Alias dépréciés (migration depuis le squelette chrome V1) — à retirer en V3 */
-:root {
-  --bg: var(--ground);          /* @deprecated → --ground */
-  --fg: var(--ink);             /* @deprecated → --ink */
-  --accent: var(--ink);         /* @deprecated : Résille n'a AUCUN accent chromatique ;
-                                   l'ancien rôle accent retombe sur l'encre. */
+@media (max-width: 900px) {
+  :root { --fs-name: 48px; --fs-title: 64px; --fs-name-tile: 32px; }
+}
+@media (max-width: 600px) {
+  :root { --fs-name: 44px; --fs-title: 56px; --fs-name-tile: 30px; --fs-price: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
 }

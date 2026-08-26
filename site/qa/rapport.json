@@ -1,1136 +1,2914 @@
 {
-  "overlaps": [],
-  "fil_sur_photo": [],
-  "check": {
-    "d-ch-1-25.png": {
-      "in_palette": 97.0,
-      "contraste": 186,
-      "void": 1.8
-    },
-    "d-ch-1-25-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "d-ch-1-50.png": {
-      "in_palette": 97.0,
-      "contraste": 186,
-      "void": 1.8
-    },
-    "d-ch-1-50-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "d-ch-1-photo.png": {
-      "in_palette": 88.8,
-      "contraste": 182,
-      "void": 8.0
-    },
-    "d-ch-1-75.png": {
-      "in_palette": 97.0,
-      "contraste": 186,
-      "void": 1.8
-    },
-    "d-ch-1-75-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "d-ch-2-25.png": {
-      "in_palette": 98.8,
-      "contraste": 145,
-      "void": 1.0
-    },
-    "d-ch-2-25-bande.png": {
-      "in_palette": 99.4,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "d-ch-2-50.png": {
-      "in_palette": 98.8,
-      "contraste": 145,
-      "void": 1.0
-    },
-    "d-ch-2-50-bande.png": {
-      "in_palette": 99.4,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "d-ch-2-photo.png": {
-      "in_palette": 93.7,
-      "contraste": 187,
-      "void": 8.1
-    },
-    "d-ch-2-75.png": {
-      "in_palette": 98.8,
-      "contraste": 145,
-      "void": 1.0
-    },
-    "d-ch-2-75-bande.png": {
-      "in_palette": 99.4,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "d-ch-3-25.png": {
-      "in_palette": 98.7,
-      "contraste": 141,
-      "void": 0.1
-    },
-    "d-ch-3-25-bande.png": {
-      "in_palette": 99.1,
-      "contraste": 123,
-      "void": 0.0
-    },
-    "d-ch-3-50.png": {
-      "in_palette": 98.7,
-      "contraste": 141,
-      "void": 0.1
-    },
-    "d-ch-3-50-bande.png": {
-      "in_palette": 99.1,
-      "contraste": 123,
-      "void": 0.0
-    },
-    "d-ch-3-photo.png": {
-      "in_palette": 95.4,
-      "contraste": 153,
-      "void": 0.0
-    },
-    "d-ch-3-75.png": {
-      "in_palette": 98.7,
-      "contraste": 141,
-      "void": 0.1
-    },
-    "d-ch-3-75-bande.png": {
-      "in_palette": 99.1,
-      "contraste": 123,
-      "void": 0.0
-    },
-    "d-ch-4-25.png": {
-      "in_palette": 94.6,
-      "contraste": 163,
-      "void": 1.1
-    },
-    "d-ch-4-25-bande.png": {
-      "in_palette": 97.6,
-      "contraste": 142,
-      "void": 0.0
-    },
-    "d-ch-4-50.png": {
-      "in_palette": 94.4,
-      "contraste": 162,
-      "void": 1.1
-    },
-    "d-ch-4-50-bande.png": {
-      "in_palette": 97.6,
-      "contraste": 142,
-      "void": 0.0
-    },
-    "d-ch-4-photo.png": {
-      "in_palette": 80.0,
-      "contraste": 173,
-      "void": 4.6
-    },
-    "d-ch-4-75.png": {
-      "in_palette": 94.5,
-      "contraste": 163,
-      "void": 1.1
-    },
-    "d-ch-4-75-bande.png": {
-      "in_palette": 97.6,
-      "contraste": 142,
-      "void": 0.0
-    },
-    "d-ch-5-25.png": {
-      "in_palette": 98.7,
-      "contraste": 115,
-      "void": 0.0
-    },
-    "d-ch-5-25-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 154,
-      "void": 0.0
-    },
-    "d-ch-5-50.png": {
-      "in_palette": 98.7,
-      "contraste": 115,
-      "void": 0.0
-    },
-    "d-ch-5-50-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 154,
-      "void": 0.0
-    },
-    "d-ch-5-75.png": {
-      "in_palette": 98.7,
-      "contraste": 115,
-      "void": 0.0
-    },
-    "d-ch-5-75-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 154,
-      "void": 0.0
-    },
-    "d-ch-6-25.png": {
-      "in_palette": 99.4,
-      "contraste": 63,
-      "void": 1.0
-    },
-    "d-ch-6-25-bande.png": {
-      "in_palette": 99.5,
-      "contraste": 118,
-      "void": 0.0
-    },
-    "d-ch-6-50.png": {
-      "in_palette": 99.4,
-      "contraste": 63,
-      "void": 1.0
-    },
-    "d-ch-6-50-bande.png": {
-      "in_palette": 99.5,
-      "contraste": 118,
-      "void": 0.0
-    },
-    "d-ch-6-75.png": {
-      "in_palette": 99.4,
-      "contraste": 63,
-      "void": 1.0
-    },
-    "d-ch-6-75-bande.png": {
-      "in_palette": 99.5,
-      "contraste": 118,
-      "void": 0.0
-    },
-    "d-tr-1-t25-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 130,
-      "void": 0.0
-    },
-    "d-tr-1-t50-bande.png": {
-      "in_palette": 98.2,
-      "contraste": 128,
-      "void": 0.0
-    },
-    "d-tr-1-t50.png": {
-      "in_palette": 99.4,
-      "contraste": 66,
-      "void": 0.0
-    },
-    "d-tr-1-t75-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 134,
-      "void": 0.0
-    },
-    "d-tr-2-t25-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 134,
-      "void": 0.0
-    },
-    "d-tr-2-t50-bande.png": {
-      "in_palette": 99.1,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "d-tr-2-t50.png": {
-      "in_palette": 99.6,
-      "contraste": 39,
-      "void": 0.0
-    },
-    "d-tr-2-t75-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 126,
-      "void": 0.0
-    },
-    "d-tr-3-t25-bande.png": {
-      "in_palette": 98.7,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "d-tr-3-t50-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 143,
-      "void": 0.0
-    },
-    "d-tr-3-t50.png": {
-      "in_palette": 99.2,
-      "contraste": 84,
-      "void": 0.0
-    },
-    "d-tr-3-t75-bande.png": {
-      "in_palette": 96.7,
-      "contraste": 141,
-      "void": 0.0
-    },
-    "d-tr-4-t25-bande.png": {
-      "in_palette": 93.7,
-      "contraste": 138,
-      "void": 0.0
-    },
-    "d-tr-4-t50-bande.png": {
-      "in_palette": 92.2,
-      "contraste": 151,
-      "void": 0.0
-    },
-    "d-tr-4-t50.png": {
-      "in_palette": 97.3,
-      "contraste": 99,
-      "void": 0.0
-    },
-    "d-tr-4-t75-bande.png": {
-      "in_palette": 97.9,
-      "contraste": 148,
-      "void": 0.0
-    },
-    "d-tr-5-t25-bande.png": {
-      "in_palette": 97.9,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "d-tr-5-t50-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 138,
-      "void": 0.0
-    },
-    "d-tr-5-t50.png": {
-      "in_palette": 99.6,
-      "contraste": 42,
-      "void": 0.0
-    },
-    "d-tr-5-t75-bande.png": {
-      "in_palette": 99.1,
-      "contraste": 130,
-      "void": 0.0
-    },
-    "d-video-ch-1-25.png": {
-      "in_palette": 84.5,
-      "contraste": 174,
-      "void": 2.0
-    },
-    "d-video-ch-1-50.png": {
-      "in_palette": 84.8,
-      "contraste": 174,
-      "void": 2.0
-    },
-    "d-video-ch-1-75.png": {
-      "in_palette": 84.1,
-      "contraste": 174,
-      "void": 2.0
-    },
-    "d-video-ch-4-25.png": {
-      "in_palette": 80.4,
-      "contraste": 172,
-      "void": 4.6
-    },
-    "d-video-ch-4-50.png": {
-      "in_palette": 79.8,
-      "contraste": 173,
-      "void": 4.5
-    },
-    "d-video-ch-4-75.png": {
-      "in_palette": 80.0,
-      "contraste": 173,
-      "void": 4.6
-    },
-    "d-pdp.png": {
-      "in_palette": 99.2,
-      "contraste": 141,
-      "void": 2.4
-    },
-    "d-pdp-photo.png": {
-      "in_palette": 99.5,
-      "contraste": 154,
-      "void": 0.0
-    },
-    "m-ch-1-25.png": {
-      "in_palette": 95.6,
-      "contraste": 190,
-      "void": 3.0
-    },
-    "m-ch-1-25-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "m-ch-1-50.png": {
-      "in_palette": 95.6,
-      "contraste": 190,
-      "void": 3.0
-    },
-    "m-ch-1-50-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "m-ch-1-photo.png": {
-      "in_palette": 92.2,
-      "contraste": 178,
-      "void": 6.0
-    },
-    "m-ch-1-75.png": {
-      "in_palette": 95.6,
-      "contraste": 190,
-      "void": 3.0
-    },
-    "m-ch-1-75-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "m-ch-2-25.png": {
-      "in_palette": 98.1,
-      "contraste": 185,
-      "void": 3.6
-    },
-    "m-ch-2-25-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 139,
-      "void": 0.0
-    },
-    "m-ch-2-50.png": {
-      "in_palette": 98.1,
-      "contraste": 185,
-      "void": 3.6
-    },
-    "m-ch-2-50-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 139,
-      "void": 0.0
-    },
-    "m-ch-2-photo.png": {
-      "in_palette": 97.0,
-      "contraste": 159,
-      "void": 7.2
-    },
-    "m-ch-2-75.png": {
-      "in_palette": 98.1,
-      "contraste": 185,
-      "void": 3.6
-    },
-    "m-ch-2-75-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 140,
-      "void": 0.0
-    },
-    "m-ch-3-25.png": {
-      "in_palette": 97.6,
-      "contraste": 162,
-      "void": 0.4
-    },
-    "m-ch-3-25-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "m-ch-3-50.png": {
-      "in_palette": 97.6,
-      "contraste": 162,
-      "void": 0.4
-    },
-    "m-ch-3-50-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "m-ch-3-photo.png": {
-      "in_palette": 95.4,
-      "contraste": 153,
-      "void": 0.0
-    },
-    "m-ch-3-75.png": {
-      "in_palette": 97.6,
-      "contraste": 162,
-      "void": 0.4
-    },
-    "m-ch-3-75-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "m-ch-4-25.png": {
-      "in_palette": 94.5,
-      "contraste": 185,
-      "void": 1.5
-    },
-    "m-ch-4-25-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "m-ch-4-50.png": {
-      "in_palette": 94.5,
-      "contraste": 185,
-      "void": 1.5
-    },
-    "m-ch-4-50-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "m-ch-4-photo.png": {
-      "in_palette": 90.2,
-      "contraste": 163,
-      "void": 2.9
-    },
-    "m-ch-4-75.png": {
-      "in_palette": 94.5,
-      "contraste": 185,
-      "void": 1.5
-    },
-    "m-ch-4-75-bande.png": {
-      "in_palette": 97.6,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "m-ch-5-25.png": {
-      "in_palette": 96.9,
-      "contraste": 124,
-      "void": 0.5
-    },
-    "m-ch-5-25-bande.png": {
-      "in_palette": 98.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "m-ch-5-50.png": {
-      "in_palette": 96.9,
-      "contraste": 124,
-      "void": 0.5
-    },
-    "m-ch-5-50-bande.png": {
-      "in_palette": 98.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "m-ch-5-75.png": {
-      "in_palette": 96.9,
-      "contraste": 124,
-      "void": 0.5
-    },
-    "m-ch-5-75-bande.png": {
-      "in_palette": 98.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "m-ch-6-25.png": {
-      "in_palette": 98.9,
-      "contraste": 88,
-      "void": 2.4
-    },
-    "m-ch-6-25-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "m-ch-6-50.png": {
-      "in_palette": 98.9,
-      "contraste": 88,
-      "void": 2.4
-    },
-    "m-ch-6-50-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "m-ch-6-75.png": {
-      "in_palette": 98.6,
-      "contraste": 93,
-      "void": 2.4
-    },
-    "m-ch-6-75-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "m-tr-1-t25-bande.png": {
-      "in_palette": 97.9,
-      "contraste": 135,
-      "void": 0.0
-    },
-    "m-tr-1-t50-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "m-tr-1-t50.png": {
-      "in_palette": 99.4,
-      "contraste": 46,
-      "void": 0.0
-    },
-    "m-tr-1-t75-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 139,
-      "void": 0.0
-    },
-    "m-tr-2-t25-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 138,
-      "void": 0.0
-    },
-    "m-tr-2-t50-bande.png": {
-      "in_palette": 98.8,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "m-tr-2-t50.png": {
-      "in_palette": 99.6,
-      "contraste": 21,
-      "void": 0.0
-    },
-    "m-tr-2-t75-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 117,
-      "void": 0.0
-    },
-    "m-tr-3-t25-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 69,
-      "void": 0.0
-    },
-    "m-tr-3-t50-bande.png": {
-      "in_palette": 98.3,
-      "contraste": 147,
-      "void": 0.0
-    },
-    "m-tr-3-t50.png": {
-      "in_palette": 99.5,
-      "contraste": 51,
-      "void": 0.0
-    },
-    "m-tr-3-t75-bande.png": {
-      "in_palette": 95.7,
-      "contraste": 126,
-      "void": 0.0
-    },
-    "m-tr-4-t25-bande.png": {
-      "in_palette": 91.3,
-      "contraste": 112,
-      "void": 0.0
-    },
-    "m-tr-4-t50-bande.png": {
-      "in_palette": 86.0,
-      "contraste": 119,
-      "void": 0.0
-    },
-    "m-tr-4-t50.png": {
-      "in_palette": 97.4,
-      "contraste": 51,
-      "void": 0.0
-    },
-    "m-tr-4-t75-bande.png": {
-      "in_palette": 96.8,
-      "contraste": 148,
-      "void": 0.0
-    },
-    "m-tr-5-t25-bande.png": {
-      "in_palette": 97.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "m-tr-5-t50-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 141,
-      "void": 0.0
-    },
-    "m-tr-5-t50.png": {
-      "in_palette": 99.6,
-      "contraste": 23,
-      "void": 0.0
-    },
-    "m-tr-5-t75-bande.png": {
-      "in_palette": 98.7,
-      "contraste": 130,
-      "void": 0.0
-    },
-    "t-ch-1-25.png": {
-      "in_palette": 96.3,
-      "contraste": 178,
-      "void": 0.5
-    },
-    "t-ch-1-25-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "t-ch-1-50.png": {
-      "in_palette": 96.3,
-      "contraste": 178,
-      "void": 0.5
-    },
-    "t-ch-1-50-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "t-ch-1-photo.png": {
-      "in_palette": 90.0,
-      "contraste": 173,
-      "void": 1.6
-    },
-    "t-ch-1-75.png": {
-      "in_palette": 96.3,
-      "contraste": 178,
-      "void": 0.5
-    },
-    "t-ch-1-75-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 133,
-      "void": 0.0
-    },
-    "t-ch-2-25.png": {
-      "in_palette": 98.6,
-      "contraste": 153,
-      "void": 2.5
-    },
-    "t-ch-2-25-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 140,
-      "void": 0.0
-    },
-    "t-ch-2-50.png": {
-      "in_palette": 98.6,
-      "contraste": 153,
-      "void": 2.5
-    },
-    "t-ch-2-50-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 140,
-      "void": 0.0
-    },
-    "t-ch-2-photo.png": {
-      "in_palette": 96.5,
-      "contraste": 162,
-      "void": 8.5
-    },
-    "t-ch-2-75.png": {
-      "in_palette": 98.6,
-      "contraste": 153,
-      "void": 2.5
-    },
-    "t-ch-2-75-bande.png": {
-      "in_palette": 99.2,
-      "contraste": 140,
-      "void": 0.0
-    },
-    "t-ch-3-25.png": {
-      "in_palette": 98.6,
-      "contraste": 136,
-      "void": 0.1
-    },
-    "t-ch-3-25-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "t-ch-3-50.png": {
-      "in_palette": 98.6,
-      "contraste": 136,
-      "void": 0.1
-    },
-    "t-ch-3-50-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "t-ch-3-photo.png": {
-      "in_palette": 95.4,
-      "contraste": 153,
-      "void": 0.0
-    },
-    "t-ch-3-75.png": {
-      "in_palette": 98.6,
-      "contraste": 136,
-      "void": 0.1
-    },
-    "t-ch-3-75-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 76,
-      "void": 0.0
-    },
-    "t-ch-4-25.png": {
-      "in_palette": 97.0,
-      "contraste": 170,
-      "void": 0.2
-    },
-    "t-ch-4-25-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "t-ch-4-50.png": {
-      "in_palette": 97.0,
-      "contraste": 170,
-      "void": 0.2
-    },
-    "t-ch-4-50-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "t-ch-4-photo.png": {
-      "in_palette": 92.6,
-      "contraste": 152,
-      "void": 0.7
-    },
-    "t-ch-4-75.png": {
-      "in_palette": 97.0,
-      "contraste": 170,
-      "void": 0.2
-    },
-    "t-ch-4-75-bande.png": {
-      "in_palette": 97.6,
-      "contraste": 121,
-      "void": 0.0
-    },
-    "t-ch-5-25.png": {
-      "in_palette": 97.9,
-      "contraste": 135,
-      "void": 0.0
-    },
-    "t-ch-5-25-bande.png": {
-      "in_palette": 97.9,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "t-ch-5-50.png": {
-      "in_palette": 97.9,
-      "contraste": 135,
-      "void": 0.0
-    },
-    "t-ch-5-50-bande.png": {
-      "in_palette": 97.9,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "t-ch-5-75.png": {
-      "in_palette": 97.9,
-      "contraste": 135,
-      "void": 0.0
-    },
-    "t-ch-5-75-bande.png": {
-      "in_palette": 98.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "t-ch-6-25.png": {
-      "in_palette": 99.2,
-      "contraste": 68,
-      "void": 1.0
-    },
-    "t-ch-6-25-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "t-ch-6-50.png": {
-      "in_palette": 99.2,
-      "contraste": 68,
-      "void": 1.0
-    },
-    "t-ch-6-50-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "t-ch-6-75.png": {
-      "in_palette": 99.4,
-      "contraste": 68,
-      "void": 1.0
-    },
-    "t-ch-6-75-bande.png": {
-      "in_palette": 99.3,
-      "contraste": 122,
-      "void": 0.0
-    },
-    "t-tr-1-t25-bande.png": {
-      "in_palette": 97.8,
-      "contraste": 135,
-      "void": 0.0
-    },
-    "t-tr-1-t50-bande.png": {
-      "in_palette": 97.7,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "t-tr-1-t50.png": {
-      "in_palette": 99.3,
-      "contraste": 69,
-      "void": 0.0
-    },
-    "t-tr-1-t75-bande.png": {
-      "in_palette": 99.0,
-      "contraste": 139,
-      "void": 0.0
-    },
-    "t-tr-2-t25-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 138,
-      "void": 0.0
-    },
-    "t-tr-2-t50-bande.png": {
-      "in_palette": 98.8,
-      "contraste": 137,
-      "void": 0.0
-    },
-    "t-tr-2-t50.png": {
-      "in_palette": 99.6,
-      "contraste": 53,
-      "void": 0.0
-    },
-    "t-tr-2-t75-bande.png": {
-      "in_palette": 98.9,
-      "contraste": 118,
-      "void": 0.0
-    },
-    "t-tr-3-t25-bande.png": {
-      "in_palette": 98.4,
-      "contraste": 69,
-      "void": 0.0
-    },
-    "t-tr-3-t50-bande.png": {
-      "in_palette": 98.3,
-      "contraste": 147,
-      "void": 0.0
-    },
-    "t-tr-3-t50.png": {
-      "in_palette": 99.4,
-      "contraste": 75,
-      "void": 0.0
-    },
-    "t-tr-3-t75-bande.png": {
-      "in_palette": 95.7,
-      "contraste": 126,
-      "void": 0.0
-    },
-    "t-tr-4-t25-bande.png": {
-      "in_palette": 91.1,
-      "contraste": 112,
-      "void": 0.0
-    },
-    "t-tr-4-t50-bande.png": {
-      "in_palette": 85.9,
-      "contraste": 119,
-      "void": 0.0
-    },
-    "t-tr-4-t50.png": {
-      "in_palette": 95.9,
-      "contraste": 70,
-      "void": 0.0
-    },
-    "t-tr-4-t75-bande.png": {
-      "in_palette": 96.8,
-      "contraste": 148,
-      "void": 0.0
-    },
-    "t-tr-5-t25-bande.png": {
-      "in_palette": 97.0,
-      "contraste": 155,
-      "void": 0.0
-    },
-    "t-tr-5-t50-bande.png": {
-      "in_palette": 98.5,
-      "contraste": 141,
-      "void": 0.0
-    },
-    "t-tr-5-t50.png": {
-      "in_palette": 99.5,
-      "contraste": 58,
-      "void": 0.0
-    },
-    "t-tr-5-t75-bande.png": {
-      "in_palette": 98.7,
-      "contraste": 130,
-      "void": 0.0
+ "date": "2026-08-26T15:16:49.877Z",
+ "base": "http://localhost:3100",
+ "pages": [
+  {
+   "route": "/",
+   "name": "home",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 1083826,
+   "videoBytes": 629753,
+   "criticalBytes": 270066,
+   "heaviest": [
+    "/video/hero-net.webm 446 Ko",
+    "/img/rework/macro-nacre.webp 217 Ko",
+    "/video/porte-festons.webm 169 Ko",
+    "/img/rework/hero-net-1440.webp 141 Ko",
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": 168,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 5100,
+    "title": "Pearls"
+   },
+   "contrast": {
+    "mast": {
+     "mean": 4.659154699600538,
+     "p75": 5.081382818926943,
+     "p90": 1.832574066335956
+    },
+    "caption": {
+     "mean": 10.912211753056496,
+     "p75": 10.642608283080117,
+     "p90": 10.567074495874008
+    },
+    "nav": {
+     "mean": 6.554392569703537,
+     "p75": 9.339507107345549,
+     "p90": 12.534797562287169
     }
+   },
+   "fil": {
+    "frames": 91,
+    "p95": 17.6,
+    "mean": 16.6,
+    "basP95": 17,
+    "baseMean": 16.4,
+    "drawP95": 0.1,
+    "endFrame": "90",
+    "state": "drawn",
+    "heightPct": 13.5
+   }
   },
-  "wheel_listeners": [
-    {
-      "type": "touchmove",
-      "passive": true
+  {
+   "route": "/collection",
+   "name": "collection",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 717450,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 2837,
+    "title": "La collection — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/collection/princesse",
+   "name": "fiche",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 775974,
+   "videoBytes": 0,
+   "criticalBytes": 221498,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 4087,
+    "title": "Princesse 45 cm — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/panier",
+   "name": "panier",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/fil/F5.webp 30 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/panier 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 900,
+    "title": "Panier — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/commande",
+   "name": "commande",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/fil/F5.webp 30 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/commande 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 900,
+    "title": "Commande — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/matieres",
+   "name": "matieres",
+   "viewport": "1440",
+   "errors": [],
+   "staticBytes": 995400,
+   "videoBytes": 0,
+   "criticalBytes": 426490,
+   "heaviest": [
+    "/img/pdp/piece-opera-porte.webp 402 Ko",
+    "/img/pdp/piece-princesse-porte.webp 293 Ko",
+    "/img/pdp/piece-princesse-macro.webp 153 Ko",
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/fil/F5.webp 30 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 4009,
+    "title": "Matières — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/",
+   "name": "home",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 1680090,
+   "videoBytes": 0,
+   "criticalBytes": 409006,
+   "heaviest": [
+    "/img/rework/porte-festons-p.webp 447 Ko",
+    "/img/rework/hero-net-p.webp 276 Ko",
+    "/img/rework/macro-nacre.webp 217 Ko",
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": 96,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 4108,
+    "title": "Pearls"
+   },
+   "contrast": {
+    "mast": {
+     "mean": 5.536343493514978,
+     "p75": 6.833763650581279,
+     "p90": 2.4412839716693093
     },
-    {
-      "type": "touchmove",
-      "passive": true
+    "caption": {
+     "mean": 10.471038189771782,
+     "p75": 10.315229864932427,
+     "p90": 8.617307424278778
     },
-    {
-      "type": "wheel",
-      "passive": true
-    },
-    {
-      "type": "wheel",
-      "passive": true
-    },
-    {
-      "type": "touchmove",
-      "passive": true
-    },
-    {
-      "type": "touchmove",
-      "passive": true
-    },
-    {
-      "type": "wheel",
-      "passive": true
-    },
-    {
-      "type": "wheel",
-      "passive": true
-    },
-    {
-      "type": "touchmove",
-      "passive": true
-    },
-    {
-      "type": "touchmove",
-      "passive": true
-    },
-    {
-      "type": "wheel",
-      "passive": true
-    },
-    {
-      "type": "wheel",
-      "passive": true
+    "nav": {
+     "mean": 5.4342686109274325,
+     "p75": 7.205225053144147,
+     "p90": 10.92419572148957
     }
-  ],
-  "frames": {
-    "n": 599,
-    "p50": 16.7,
-    "p95": 18.7,
-    "max": 57,
-    "jank_over_20ms": 8,
-    "passes": [
-      {
-        "n": 599,
-        "p50": 16.7,
-        "p95": 18.7,
-        "max": 54.1,
-        "jank_over_20ms": 8
-      },
-      {
-        "n": 599,
-        "p50": 16.7,
-        "p95": 18.7,
-        "max": 57,
-        "jank_over_20ms": 8
-      },
-      {
-        "n": 599,
-        "p50": 16.7,
-        "p95": 19,
-        "max": 50.4,
-        "jank_over_20ms": 10
-      }
-    ]
+   },
+   "fil": {
+    "frames": 91,
+    "p95": 16.9,
+    "mean": 16.6,
+    "basP95": 16.8,
+    "baseMean": 16.4,
+    "drawP95": 0.1,
+    "endFrame": "90",
+    "state": "drawn",
+    "heightPct": 13.5
+   }
   },
-  "reduced": {
-    "scene_absente": true,
-    "videos": 0,
-    "bandes_statiques": 6,
-    "canvas": 0,
-    "sequences_chargees": 0
+  {
+   "route": "/collection",
+   "name": "collection",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 717450,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 1840,
+    "title": "La collection — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   },
-  "poids": {
-    "au_dessus_du_pli": {
-      "total": 1224745,
-      "n": 28,
-      "video": 0,
-      "seq": 0,
-      "detail": {
-        "/img/rework/macro-nacre.webp": 222490,
-        "/img/rework/hero-net-1440.webp": 143886,
-        "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js": 173019,
-        "/_next/static/chunks/255-c5a697ddbf82d774.js": 173687,
-        "/_next/static/chunks/340-44b0851a1b087a1b.js": 141198,
-        "/fil/F4.webp": 64068
-      }
+  {
+   "route": "/collection/princesse",
+   "name": "fiche",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 775974,
+   "videoBytes": 0,
+   "criticalBytes": 221498,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 2665,
+    "title": "Princesse 45 cm — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/panier",
+   "name": "panier",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/panier 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 1024,
+    "title": "Panier — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/commande",
+   "name": "commande",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/commande 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 1024,
+    "title": "Commande — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/matieres",
+   "name": "matieres",
+   "viewport": "768",
+   "errors": [],
+   "staticBytes": 995400,
+   "videoBytes": 0,
+   "criticalBytes": 426490,
+   "heaviest": [
+    "/img/pdp/piece-opera-porte.webp 402 Ko",
+    "/img/pdp/piece-princesse-porte.webp 293 Ko",
+    "/img/pdp/piece-princesse-macro.webp 153 Ko",
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 2580,
+    "title": "Matières — Pearls"
+   },
+   "contrast": null,
+   "fil": null
+  },
+  {
+   "route": "/",
+   "name": "home",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 1171612,
+   "videoBytes": 0,
+   "criticalBytes": 357852,
+   "heaviest": [
+    "/img/rework/hero-net-m.webp 226 Ko",
+    "/img/rework/macro-nacre.webp 217 Ko",
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": 88,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 5714,
+    "title": "Pearls"
+   },
+   "contrast": {
+    "mast": {
+     "mean": 5.57375576717609,
+     "p75": 5.167550518948053,
+     "p90": 2.801847355628797
     },
-    "differes_au_chargement": 4,
-    "apres_scrub": {
-      "total": 6276214,
-      "n": 188,
-      "video": 496169,
-      "seq": 3900518
+    "caption": null,
+    "nav": {
+     "mean": 6.309652374492456,
+     "p75": 8.557187605611881,
+     "p90": 11.523609476890831
     }
+   },
+   "fil": {
+    "frames": 90,
+    "p95": 16.9,
+    "mean": 16.6,
+    "basP95": 16.8,
+    "baseMean": 16.4,
+    "drawP95": 0.1,
+    "endFrame": "90",
+    "state": "drawn",
+    "heightPct": 13.5
+   }
   },
-  "portrait": {
-    "m_videos": 0,
-    "m": [
-      "/img/rework/hero-net-m.webp",
-      "/img/rework/macro-nacre-m.webp",
-      "/img/rework/porte-festons-m.webp"
+  {
+   "route": "/collection",
+   "name": "collection",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 717450,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
     ],
-    "m_ok": true,
-    "t_videos": 0,
-    "t": [
-      "/img/rework/hero-net-p.webp",
-      "/img/rework/macro-nacre-p.webp",
-      "/img/rework/porte-festons-p.webp"
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
     ],
-    "t_ok": true
+    "height": 3333,
+    "title": "La collection — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   },
-  "font_sizes": {
-    "home": [
-      15,
-      18,
-      30
+  {
+   "route": "/collection/princesse",
+   "name": "fiche",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 775974,
+   "videoBytes": 0,
+   "criticalBytes": 221498,
+   "heaviest": [
+    "/img/rework/piece-princesse-768.webp 93 Ko",
+    "/img/pdp/piece-opera-porte-768.webp 80 Ko",
+    "/img/rework/piece-ras-du-cou-768.webp 75 Ko",
+    "/img/rework/piece-double-rang-768.webp 75 Ko",
+    "/img/pdp/piece-double-rang-porte-768.webp 69 Ko",
+    "/img/pdp/piece-princesse-porte-768.webp 63 Ko",
+    "/img/pdp/piece-ras-du-cou-porte-768.webp 62 Ko",
+    "/img/rework/piece-opera-768.webp 61 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
     ],
-    "pdp": [
-      15,
-      18,
-      30
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3"
     ],
-    "collections": [
-      15,
-      18,
-      30
-    ],
-    "checkout": [
-      18
-    ],
-    "m": [
-      12,
-      15,
-      26
-    ],
-    "t": [
-      13,
-      16,
-      27
-    ]
+    "height": 3874,
+    "title": "Princesse 45 cm — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   },
-  "debordement": {
-    "m": 0,
-    "m-pdp": 0,
-    "m-checkout": 0,
-    "t": 0,
-    "t-pdp": 0,
-    "t-checkout": 0
+  {
+   "route": "/panier",
+   "name": "panier",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/panier 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 844,
+    "title": "Panier — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   },
-  "scene": {
-    "recit": true,
-    "cadres": 6,
-    "bande": true,
-    "videos": 2
+  {
+   "route": "/commande",
+   "name": "commande",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 126180,
+   "videoBytes": 0,
+   "criticalBytes": 126180,
+   "heaviest": [
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko",
+    "/_next/static/chunks/main-app-23b8d3be92ce5b21.js 1 Ko",
+    "/_next/static/chunks/app/collection/page-00ed28f63d247ed2.js 0 Ko",
+    "/commande 0 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1"
+    ],
+    "height": 844,
+    "title": "Commande — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   },
-  "video": {
-    "ch1_joue": true,
-    "ch3_pause": true,
-    "ch4_joue": true,
-    "ch4_source_posee": true,
-    "differes_apres_parcours": 5
-  },
-  "verdict": {
-    "texte_sur_graphique": true,
-    "fil_sur_photo": true,
-    "check_rouges": [],
-    "captures_manquantes": [],
-    "wheel_non_passif": [],
-    "fps": true,
-    "reduced_ok": true,
-    "poids_pli_ok": true,
-    "video_ok": true,
-    "portrait_ok": true,
-    "debordement_ok": true
+  {
+   "route": "/matieres",
+   "name": "matieres",
+   "viewport": "390",
+   "errors": [],
+   "staticBytes": 995400,
+   "videoBytes": 0,
+   "criticalBytes": 426490,
+   "heaviest": [
+    "/img/pdp/piece-opera-porte.webp 402 Ko",
+    "/img/pdp/piece-princesse-porte.webp 293 Ko",
+    "/img/pdp/piece-princesse-macro.webp 153 Ko",
+    "/_next/static/media/75a7cfd2a925650a-s.p.woff2 45 Ko",
+    "/_next/static/media/313510e2713fb214-s.p.woff2 34 Ko",
+    "/_next/static/media/bd33c0bc895da9de-s.p.woff2 24 Ko",
+    "/_next/static/media/a8a8dd7277bab4cf-s.p.woff2 19 Ko",
+    "/fil/960/F5.webp 13 Ko"
+   ],
+   "dom": {
+    "body": 15,
+    "mast": null,
+    "imgsNoDims": 0,
+    "capsAbove12": [],
+    "fonts": [
+     "Bodoni Moda",
+     "Hanken Grotesk"
+    ],
+    "braids": 1,
+    "h1": 1,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H3"
+    ],
+    "height": 4087,
+    "title": "Matières — Pearls"
+   },
+   "contrast": null,
+   "fil": null
   }
+ ],
+ "checks": [
+  {
+   "id": "home-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "home-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "home-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "home-1440:poids-critique",
+   "ok": true,
+   "evidence": "264 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 1058 Ko · vidéo 615 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:ratio-display",
+   "ok": true,
+   "evidence": "masthead 168 px / corps 15 px = 11.2× (plancher 8×)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:contraste-masthead",
+   "ok": true,
+   "evidence": "sable sur photo : moyen 4.7:1 · p75 5.1 · p90 1.8 (grand texte, plancher 3:1)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:contraste-legende",
+   "ok": true,
+   "evidence": "sable sur photo : moyen 10.9:1 · p75 10.6 · p90 10.6 (plancher 4,5 moyen · 3 p75)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:contraste-nav",
+   "ok": true,
+   "evidence": "encre sur photo : moyen 6.6:1 · p75 9.3",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:fil-60fps",
+   "ok": true,
+   "evidence": "dessin p95 0.1 ms par frame (plafond 4 ms) · témoin conteneur : scrub p95 17.6 ms / sans scrub p95 17 ms (moyennes 16.6 / 16.4) · 91 frames",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:fil-tresse-arrivee",
+   "ok": true,
+   "evidence": "frame d'arrivée 90 (état drawn)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-1440:fil-hauteur",
+   "ok": true,
+   "evidence": "13.5% du viewport (plafond 14 %)",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "collection-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-1440:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 701 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "fiche-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-1440:poids-critique",
+   "ok": true,
+   "evidence": "216 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 758 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "panier-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-1440:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "commande-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-1440:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-1440:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "matieres-1440:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-1440:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-1440:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-1440:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-1440:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-1440:poids-critique",
+   "ok": true,
+   "evidence": "416 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 972 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "home-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "home-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "home-768:poids-critique",
+   "ok": true,
+   "evidence": "399 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 1641 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:ratio-display",
+   "ok": true,
+   "evidence": "masthead 96 px / corps 15 px = 6.4× (plancher 6×)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:contraste-masthead",
+   "ok": true,
+   "evidence": "sable sur photo : moyen 5.5:1 · p75 6.8 · p90 2.4 (grand texte, plancher 3:1)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:contraste-legende",
+   "ok": true,
+   "evidence": "sable sur photo : moyen 10.5:1 · p75 10.3 · p90 8.6 (plancher 4,5 moyen · 3 p75)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:contraste-nav",
+   "ok": true,
+   "evidence": "encre sur photo : moyen 5.4:1 · p75 7.2",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:fil-60fps",
+   "ok": true,
+   "evidence": "dessin p95 0.1 ms par frame (plafond 4 ms) · témoin conteneur : scrub p95 16.9 ms / sans scrub p95 16.8 ms (moyennes 16.6 / 16.4) · 91 frames",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:fil-tresse-arrivee",
+   "ok": true,
+   "evidence": "frame d'arrivée 90 (état drawn)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-768:fil-hauteur",
+   "ok": true,
+   "evidence": "13.5% du viewport (plafond 14 %)",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "collection-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-768:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 701 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "fiche-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-768:poids-critique",
+   "ok": true,
+   "evidence": "216 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 758 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "panier-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-768:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "commande-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-768:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-768:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "matieres-768:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-768:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-768:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-768:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-768:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-768:poids-critique",
+   "ok": true,
+   "evidence": "416 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 972 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "home-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "home-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "home-390:poids-critique",
+   "ok": true,
+   "evidence": "349 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 1144 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:ratio-display",
+   "ok": true,
+   "evidence": "masthead 88 px / corps 15 px = 5.9× (plancher 5×)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:contraste-masthead",
+   "ok": true,
+   "evidence": "sable sur photo : moyen 5.6:1 · p75 5.2 · p90 2.8 (grand texte, plancher 3:1)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:contraste-nav",
+   "ok": true,
+   "evidence": "encre sur photo : moyen 6.3:1 · p75 8.6",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:fil-60fps",
+   "ok": true,
+   "evidence": "dessin p95 0.1 ms par frame (plafond 4 ms) · témoin conteneur : scrub p95 16.9 ms / sans scrub p95 16.8 ms (moyennes 16.6 / 16.4) · 90 frames",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:fil-tresse-arrivee",
+   "ok": true,
+   "evidence": "frame d'arrivée 90 (état drawn)",
+   "sev": "P1"
+  },
+  {
+   "id": "home-390:fil-hauteur",
+   "ok": true,
+   "evidence": "13.5% du viewport (plafond 14 %)",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "collection-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "collection-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "collection-390:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 701 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "fiche-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "fiche-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "fiche-390:poids-critique",
+   "ok": true,
+   "evidence": "216 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 758 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "panier-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "panier-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "panier-390:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "commande-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "commande-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "commande-390:poids-critique",
+   "ok": true,
+   "evidence": "123 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 123 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-390:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "matieres-390:tresse-unique",
+   "ok": true,
+   "evidence": "1 [data-braid]",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-390:images-dimensionnees",
+   "ok": true,
+   "evidence": "0 <img> sans width/height",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-390:capitales-≤12px",
+   "ok": true,
+   "evidence": "aucune capitale au-dessus de 12 px",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-390:fonts",
+   "ok": true,
+   "evidence": "Bodoni Moda, Hanken Grotesk",
+   "sev": "P1"
+  },
+  {
+   "id": "matieres-390:h1-unique",
+   "ok": true,
+   "evidence": "1 h1",
+   "sev": "P2"
+  },
+  {
+   "id": "matieres-390:poids-critique",
+   "ok": true,
+   "evidence": "416 Ko pour le premier écran (document, css, js, fontes, poster) — plafond 1 536 Ko · chargé avant défilement hors vidéo/fil : 972 Ko · vidéo 0 Ko",
+   "sev": "P1"
+  },
+  {
+   "id": "reduced-motion:videos",
+   "ok": true,
+   "evidence": "[{\"ready\":false,\"paused\":true,\"src\":\"http://localhost:3100/video/hero-net.webm\"},{\"ready\":false,\"paused\":true,\"src\":\"http://localhost:3100/video/porte-festons.webm\"}]",
+   "sev": "P1"
+  },
+  {
+   "id": "reduced-motion:reveals",
+   "ok": true,
+   "evidence": "opacités 1",
+   "sev": "P1"
+  },
+  {
+   "id": "reduced-motion:fil",
+   "ok": true,
+   "evidence": "état static",
+   "sev": "P1"
+  },
+  {
+   "id": "flux:volet",
+   "ok": true,
+   "evidence": "volet ouvert avec 1 pièce",
+   "sev": "P0"
+  },
+  {
+   "id": "flux:confirmation",
+   "ok": true,
+   "evidence": "confirmation true · panier vidé true",
+   "sev": "P0"
+  },
+  {
+   "id": "flux:erreurs-js",
+   "ok": true,
+   "evidence": "0 erreur",
+   "sev": "P0"
+  },
+  {
+   "id": "checkpy:home-1440:in-palette",
+   "ok": true,
+   "evidence": "87.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-1440:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 170 of 255 on the 98% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 1.6%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.25% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.15% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-1440:in-palette",
+   "ok": true,
+   "evidence": "98.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-1440:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 153 of 255 on the 47% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.4%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.14% · #000 0.01%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.03% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-1440:in-palette",
+   "ok": true,
+   "evidence": "99.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-1440:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 199 of 255 on the 33% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 1.9%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.14% · #000 0.01%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-1440:in-palette",
+   "ok": true,
+   "evidence": "99.3% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-1440:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (91% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.2%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.22% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.01% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-1440:in-palette",
+   "ok": true,
+   "evidence": "99.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-1440:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (91% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.3%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.22% · #000 0.01%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-1440:in-palette",
+   "ok": true,
+   "evidence": "97.6% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-1440:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 151 of 255 on the 26% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-1440:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.4%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-1440:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.04% · #000 0.01%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-1440:amber-axis",
+   "ok": true,
+   "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-768:in-palette",
+   "ok": true,
+   "evidence": "90.4% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-768:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 169 of 255 on the 99% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 1.8%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.30% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-768:amber-axis",
+   "ok": true,
+   "evidence": "0.08% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-768:in-palette",
+   "ok": true,
+   "evidence": "98.5% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-768:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 159 of 255 on the 46% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.4%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.11% · #000 0.01%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-768:amber-axis",
+   "ok": true,
+   "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-768:in-palette",
+   "ok": true,
+   "evidence": "98.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-768:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 198 of 255 on the 63% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 7.3%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.18% · #000 0.04%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-768:amber-axis",
+   "ok": true,
+   "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-768:in-palette",
+   "ok": true,
+   "evidence": "99.3% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-768:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.2%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.14% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-768:amber-axis",
+   "ok": true,
+   "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-768:in-palette",
+   "ok": true,
+   "evidence": "99.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-768:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.3%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.14% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-768:amber-axis",
+   "ok": true,
+   "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-768:in-palette",
+   "ok": true,
+   "evidence": "97.6% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-768:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 178 of 255 on the 31% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-768:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 1.4%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-768:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.13% · #000 0.04%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-768:amber-axis",
+   "ok": true,
+   "evidence": "0.03% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-390:in-palette",
+   "ok": true,
+   "evidence": "93.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-390:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 167 of 255 on the 98% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 3.6%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.16% · #000 0.00%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:home-390:amber-axis",
+   "ok": true,
+   "evidence": "0.09% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-390:in-palette",
+   "ok": true,
+   "evidence": "96.7% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-390:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 156 of 255 on the 52% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.7%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.19% · #000 0.02%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:collection-390:amber-axis",
+   "ok": true,
+   "evidence": "0.13% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-390:in-palette",
+   "ok": true,
+   "evidence": "96.8% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-390:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 200 of 255 on the 46% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 6.7%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.26% · #000 0.05%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:fiche-390:amber-axis",
+   "ok": true,
+   "evidence": "0.30% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-390:in-palette",
+   "ok": true,
+   "evidence": "99.0% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-390:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.4%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.17% · #000 0.02%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:panier-390:amber-axis",
+   "ok": true,
+   "evidence": "0.08% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-390:in-palette",
+   "ok": true,
+   "evidence": "98.9% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-390:contrast-floor",
+   "ok": true,
+   "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 0.6%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.21% · #000 0.03%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:commande-390:amber-axis",
+   "ok": true,
+   "evidence": "0.10% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-390:in-palette",
+   "ok": true,
+   "evidence": "96.2% of pixels sit on the declared palette, floor 78%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-390:contrast-floor",
+   "ok": true,
+   "evidence": "luminance range 162 of 255 on the 51% non-ground pixels, floor 150",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-390:void-restraint",
+   "ok": true,
+   "evidence": "void (#1a0e07) covers 3.3%, cap 10%",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-390:pure-poles",
+   "ok": true,
+   "evidence": "#fff 0.16% · #000 0.08%, cap 1% each",
+   "sev": "P1"
+  },
+  {
+   "id": "checkpy:matieres-390:amber-axis",
+   "ok": true,
+   "evidence": "0.10% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%",
+   "sev": "P1"
+  },
+  {
+   "id": "lint:no-chrome-effects",
+   "ok": true,
+   "evidence": "0 ombre, 0 dégradé, 0 radius",
+   "sev": "P1"
+  }
+ ],
+ "reducedMotion": {
+  "videos": [
+   {
+    "ready": false,
+    "paused": true,
+    "src": "http://localhost:3100/video/hero-net.webm"
+   },
+   {
+    "ready": false,
+    "paused": true,
+    "src": "http://localhost:3100/video/porte-festons.webm"
+   }
+  ],
+  "reveals": [
+   "1",
+   "1",
+   "1"
+  ],
+  "fil": "static"
+ },
+ "flow": {
+  "errors": [],
+  "drawerHasPiece": true,
+  "confirmed": true,
+  "cartCleared": true
+ },
+ "checkpy": [
+  {
+   "page": "home-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "87.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 170 of 255 on the 98% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 1.6%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.25% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.15% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "collection-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "98.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 153 of 255 on the 47% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.4%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.14% · #000 0.01%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.03% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "fiche-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 199 of 255 on the 33% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 1.9%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.14% · #000 0.01%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "panier-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.3% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (91% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.2%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.22% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.01% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "commande-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (91% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.3%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.22% · #000 0.01%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "matieres-1440",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "97.6% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 151 of 255 on the 26% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.4%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.04% · #000 0.01%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "home-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "90.4% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 169 of 255 on the 99% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 1.8%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.30% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.08% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "collection-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "98.5% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 159 of 255 on the 46% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.4%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.11% · #000 0.01%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "fiche-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "98.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 198 of 255 on the 63% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 7.3%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.18% · #000 0.04%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.05% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "panier-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.3% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.2%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.14% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "commande-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.3%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.14% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.02% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "matieres-768",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "97.6% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 178 of 255 on the 31% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 1.4%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.13% · #000 0.04%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.03% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "home-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "93.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 167 of 255 on the 98% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 3.6%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.16% · #000 0.00%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.09% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "collection-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "96.7% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 156 of 255 on the 52% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.7%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.19% · #000 0.02%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.13% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "fiche-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "96.8% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 200 of 255 on the 46% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 6.7%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.26% · #000 0.05%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.30% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "panier-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "99.0% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.4%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.17% · #000 0.02%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.08% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "commande-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "98.9% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "chrome frame (92% ground) — not applicable, ink/sand contrast holds by token"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 0.6%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.21% · #000 0.03%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.10% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  },
+  {
+   "page": "matieres-390",
+   "ok": true,
+   "auto": [
+    {
+     "id": "in-palette",
+     "ok": true,
+     "evidence": "96.2% of pixels sit on the declared palette, floor 78%"
+    },
+    {
+     "id": "contrast-floor",
+     "ok": true,
+     "evidence": "luminance range 162 of 255 on the 51% non-ground pixels, floor 150"
+    },
+    {
+     "id": "void-restraint",
+     "ok": true,
+     "evidence": "void (#1a0e07) covers 3.3%, cap 10%"
+    },
+    {
+     "id": "pure-poles",
+     "ok": true,
+     "evidence": "#fff 0.16% · #000 0.08%, cap 1% each"
+    },
+    {
+     "id": "amber-axis",
+     "ok": true,
+     "evidence": "0.10% of pixels carry a hue outside 24°±18° (chroma ≥ 0.1), cap 1%"
+    }
+   ]
+  }
+ ],
+ "lint": {
+  "files": [
+   "f8a7d41fd740041c.css"
+  ],
+  "findings": [],
+  "ok": true
+ },
+ "summary": {
+  "total": 243,
+  "failed": 0
+ }
 }

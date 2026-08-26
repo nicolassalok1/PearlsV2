@@ -18,3 +18,6 @@ Thumbs.db
 
 # moodboard = references de style privees, jamais shippees
 moodboard/
+
+# QA : les PNG (entrées de check.py) se régénèrent avec npm run qa ; seules les captures jpg sont versionnées
+site/qa/shots/*.png

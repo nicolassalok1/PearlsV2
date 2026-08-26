@@ -1,94 +1,87 @@
 ---
 name: resille
-description: "Résille — the Pearls V2 identity: a net of pearls as sole garment, amber skin as ground, strand diamonds above, festoon swags below, one braid. Use for every visual output of the Pearls V2 site — hero frames, product frames, chrome UI, generated stills — and whenever the user says « Résille », « the Pearls identity », or asks for anything that must sit in the same set as the reference. Visual authority of the site-conductor pipeline: palette, coverage, type ratios, bans, motion durations and easing all come from here."
+description: "Résille v2 — the Pearls identity, look only: a net of pearls as sole garment, amber skin as ground, strand diamonds above, festoon swags below, one braid. Governs palette and coverage, light, matter, typography and its ratios, visual bans and the weird move for every visual output of the Pearls site — chrome, generated stills, video frames. It never governs layout: structure, hierarchy, density, motion timing, composition and copy belong to refero-design. Use whenever the user says « Résille », « the Pearls identity », or asks for anything that must sit in the same set as the reference."
 ---
 
-# Résille
+# Résille (v2 — 2026-08-26)
 
 A net of pearls as sole garment: amber skin as ground, strand diamonds above, festoon
 swags below, one braid. 90s couture body jewellery. Reads at desk. Adjectives that
 decide close calls: sensual, dense, warm, ordered, tactile.
 
+**Division of roles (V3, non-negotiable).** This skill says what the site *looks like*.
+`refero-design` says how the site is *built*: pages, sections, hierarchy, density,
+grid, motion timing, composition, copy. None of the tests below is a layout rule. If a
+rule here seems to say where a text may sit, how many sizes a frame may have, or how
+tall a band must be — it is a leftover from v1 and it is wrong.
+
 ## The one break in the system
 
-Strands only ever cross — except once: two strands twist into a braid, low in the
-frame. One braid per page, at a seam, a divider, or the scroll-object's turn — then
-they part.
-
-The discipline of the net is what makes the single entwining sensual; everywhere else
-the strands touch without holding.
-
-It appears **exactly once** per piece. Twice and it stops being a break and becomes a
-pattern; zero times and the work comes out fine, and forgettable.
+Strands only ever cross — except once: two strands twist into a braid (state F5 of the
+scroll object). One braid per page, as a seam: a divider, the scroll-object's turn —
+then they part. Twice and it stops being a break and becomes a pattern; zero times and
+the work comes out fine, and forgettable.
 
 ## Use this when
 
-- Any visual output for Pearls V2: site frames, tokens, generated imagery, decks.
+- Any visual output for Pearls: site chrome, tokens, generated imagery, video frames.
 - Something needs to sit beside earlier output as part of a set.
 
-Do not use it for: work that belongs to a different identity. The average of two good
-designs is a bad design — if the brief genuinely wants another look, make or find
-another skill rather than bending this one.
+Do not use it for work that belongs to a different identity. The average of two good
+designs is a bad design.
 
-## What to get from the user before you build
+## What the DNA fixes
 
-- **Chapter copy** — one voice per chapter, French, sentence case, 12-word median,
-  zero superlatives; at most 6 words adjacent to a hero photograph, never on it.
-- **Product slots** — name + material + price per piece, 9 words or fewer
-  (`satin-still` budget). Prices in lining tabular numerals.
-- **Trust content** — materials, returns, payment; plain declarative French for
-  `chrome` frames, under 65 characters per line.
-- **Imagery subjects** — which pieces/body regions per chapter; faces are never
-  requested and never rendered.
-
-Ask for missing slots; do not invent them.
-
-## Pick an archetype
-
-Named layouts are what make output #8 sit beside output #1 as a set.
-
-| Archetype | Use it for | Holds |
-| --- | --- | --- |
-| `net` | chapter hero — desire | zero words on the photograph |
-| `festoon` | transition — rhythm | zero words on the photograph |
-| `satin-still` | product frame | name + material + price, 9 words or fewer |
-| `chrome` | trust text frame | under 65 characters per line, 3 sizes |
+- **Palette and coverage** — amber skin 27 %, sienna shade 35 %, sunlit glow 4 %, nacre
+  pale 12 %, blush rose 14 %, burnt void 5 %, silk ivory 3 % (measured on the tile).
+  Chrome derived from it: sand `#f2e7dd` ground, espresso `#2b1408` ink, sienna at 25 %
+  for hairlines, espresso fill for the single primary action. No accent exists.
+- **Light** — one key, upper right; the light dies downward; whites always blushed.
+- **Matter** — nacre matte-silk with one specular per bead, skin grain under 5 %,
+  crushed ivory silk under product stills; no metal, ever; no face, ever.
+- **Type** — Bodoni Moda 400 (display: wordmark, the name of a piece, one title per
+  page) and Hanken Grotesk 400/500 (everything else). Masthead ≈ 10× body at desktop
+  (floor 8×; 5× on phones). Capitals only for labels ≤ 12 px, tracked. Never bold as
+  emphasis, never a decorative one-word serif swap.
+- **Bans** — never pure #fff or #000 in UI; no hue off the amber axis; no metallics; no
+  UI shadow, glow, gradient or radius; never capitals above 12 px or superlatives;
+  never scatter beads; never a second braid; never a face.
+- **Voice** — sensual, precise, silent; French; nouns + materials; ≤ 12 words; the
+  banned words: luxe, exclusif, premium, unique, exceptionnel, intemporel, élégant,
+  raffiné.
 
 ## Build it
 
 1. **Load the payload.** Read `PROMPT.md` and attach `reference/resille.png` with it —
    at the END of the prompt, immediately before generation, never buried mid-context.
 2. **Render.**
-   - *Site (Stage 4):* Next.js; a single token source generated from `dna.json`
-     (CSS variables); components consume tokens only — no visual literals. Fonts:
-     PP Neue Montreal 350 (licensed), fallback Neue Haas Grotesk / Arial.
+   - *Site:* tokens come from `dna.json` (`site/app/tokens.css` is generated from it);
+     components consume tokens only. Layout comes from `design/VERROU.md` (refero lock).
    - *Stills:* image generation with composition and object scale in the FIRST
-     sentence; square-leaning frames near 1:1; no identifiable face in any reference
-     or output; moodboard photos are style references only, never shipped.
-   - *Screens for checking:* screenshot the rendered site (not mockups), one frame
-     per chapter stop.
+     sentence; archetypes `net`, `festoon`, `satin-still`, `macro` are photographic
+     archetypes; no identifiable face in any reference or output; moodboard photos are
+     style references only, never shipped; `kling3_0` with `sound: "off"`.
 3. **Check.** `python tools/check.py <output.png> --dna dna.json --reference
-   reference/resille.png` — runs the automatable tests, prints the rest as a
-   checklist. One still must pass before any video is generated.
+   reference/resille.png` — runs the automatable tests (in-palette, contrast, void,
+   pure poles, amber axis), prints the rest as a checklist. The DOM/CSS tests
+   (display ratio, one braid, no chrome effects) run in `site/qa/qa.mjs` on the rendered
+   site. One still must pass before any video is generated.
 
-`dna.json` holds every measured value: full palette with coverage, type scale,
-spacing, surface, motion durations/easing, voice, UI derivation notes, and the
-reconstruction log (2 passes, 6 gaps folded back). Consult it when you need a number.
-**Never paste it into a prompt** — that is what `PROMPT.md` is compiled for.
+`dna.json` holds every measured value and the amendment log (v1 → v2). **Never paste it
+into a prompt** — that is what `PROMPT.md` is compiled for.
 
 ## Self-check before returning
 
-- 78%+ of pixels in the declared palette.
-- Luminance range (p95−p05) at least 150 of 255.
-- Burnt void under 10% of the frame.
-- Photo frames: nacre holds 20-30% of the frame.
-- At most 3 distinct type sizes per frame.
-- No character overlaps photography at any scroll stop (0/25/50/75/100%).
+- 78 %+ of pixels in the declared palette.
+- Luminance range (p95 − p05) at least 150 of 255.
+- Burnt void under 10 % of the frame.
+- Pure #fff and #000 each under 1 % of UI pixels.
+- Off-axis hue under 1 % of pixels (24° ± 18°).
+- Photo frames: nacre holds 20–30 % of the frame.
+- Hero display at least 8× body (5× on phones).
 - Exactly one braid per page.
-- Hero frames: net openings grow top to bottom.
-
-Build rules that ride along (from `ui_derivation`): display 1.6-1.8× body; pure #fff
-and #000 each under 1% in UI.
+- Zero box-shadow, gradient or radius in the CSS.
+- Generated hero photo: net openings grow downward; no metal in any image.
 
 Before returning any output, run every test above. Name each test and its result. If
 any fails, repair the output and run them again. Never return output with a failing

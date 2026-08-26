@@ -1,299 +1,485 @@
 {
-  "meta": {
-    "name": "Résille",
-    "slug": "resille",
-    "source": [
-      "moodboard/Capture d'écran 2026-08-21 213735.png (dominant tile, chosen by Nicolas 2026-08-26, replacing an earlier pick)",
-      "secondary narrow details only: remaining 15 tiles of the Pearls V2 moodboard"
-    ],
-    "captured": "2026-08-26",
-    "medium_of_origin": "editorial body-jewellery photograph, square-leaning social crop; destination: e-commerce website",
-    "reference_image": "reference/resille.png",
-    "amendments": [
-      {
-        "date": "2026-08-26",
-        "by": "Nicolas (brief de sens) — ledger E0/E7",
-        "what": "subject of all imagery: classic, timeless pearl necklaces only — worn in number (layered strands, crossed sautoirs) to form the net; no sewn body harness, bracelet, torque, baroque pearls or pearls on lips; catalogue and editorial frames alike",
-        "unchanged": "the whole system — palette and coverage, type, space, signatures, bans, weird move, motion; soul.one_line kept as is: the net is now made of necklaces, the body stays the ground",
-        "prompt_md": "unchanged (2047 bytes); the subject rule lives in imagerie/BRIEFS.md and in every generation prompt"
-      }
-    ],
-    "not_copied": [
-      {
-        "item": "the photograph itself",
-        "why": "published editorial repost; moodboard photos are style references only — never shipped; no identifiable face is present in this tile, but any generation reference must also stay face-free",
-        "substitute": "brand-generated imagery reproducing the system: amber skin field, pearl net, festoons, warm single key"
-      },
-      {
-        "item": "PP Neue Montreal (licensed typeface, Pangram Pangram)",
-        "why": "commercial licence required",
-        "substitute": "licence it; fallback Neue Haas Grotesk / Arial at weight 350"
-      }
-    ]
-  },
-
-  "soul": {
-    "one_line": "A net of pearls as sole garment: amber skin as ground, diamonds above, festoons below, one braid.",
-    "adjectives": ["sensual", "dense", "warm", "ordered", "tactile"],
-    "lineage": "90s couture body jewellery",
-    "read_distance": "desk",
-    "energy": { "density": 8, "variance": 4, "contrast": 6, "warmth": 9 }
-  },
-
-  "palette": {
-    "colors": [
-      { "role": "amber",  "hex": "#b06d45", "name": "skin" },
-      { "role": "sienna", "hex": "#7c3e1d", "name": "shade" },
-      { "role": "sunlit", "hex": "#d5925f", "name": "glow" },
-      { "role": "nacre",  "hex": "#f0dbcd", "name": "pale" },
-      { "role": "blush",  "hex": "#b99783", "name": "rose" },
-      { "role": "void",   "hex": "#1a0e07", "name": "burnt" },
-      { "role": "silk",   "hex": "#c8b2a4", "name": "ivory" }
-    ],
-    "coverage": {
-      "amber": 27,
-      "sienna": 35,
-      "sunlit": 4,
-      "nacre": 12,
-      "blush": 14,
-      "void": 5,
-      "silk": 3
-    },
-    "mode": "warm amber monochrome — heat is the only colour; no chromatic accent exists",
-    "banned": [
-      "pure #ffffff",
-      "pure #000000 in UI",
-      "any hue off the amber axis",
-      "metallic gold or silver anywhere",
-      "gradients in UI"
-    ]
-  },
-
-  "type": {
-    "families": [
-      { "role": "all", "family": "PP Neue Montreal", "fallback": "Neue Haas", "weights": [350], "licence_risk": "licensed" }
-    ],
-    "scale": {
-      "display_to_body_ratio": 1.7,
-      "steps": [0.82, 1, 1.7],
-      "max_sizes_per_frame": 3
-    },
-    "treatment": {
-      "display_tracking": "tight, -1% of em; never positive",
-      "body_leading": "1.5x",
-      "case": "sentence case only; block capitals never",
-      "measure": "under 65 characters per line",
-      "numerals": "lining; tabular in prices"
-    }
-  },
-
-  "space": {
-    "grid": "column 83%, text left; photos full-bleed",
-    "margin_pct": 8.5,
-    "gutter_pct": 2,
-    "rhythm": "sections at 7.8% of column width; inner steps at 1:2:4",
-    "negative_space": "chrome frames keep 55%+ of the frame as empty sand ground; photographic frames keep none — the skin itself is the emptiness, held in the net's open diamonds"
-  },
-
-  "surface": {
-    "texture": {
-      "kind": "smooth lit skin, fine grain, beauty marks kept; nacre matte-silk with one soft specular per bead; crushed ivory silk only at bottom corners",
-      "opacity": "grain under 5%",
-      "scale": "micro",
-      "stacking": "grain inside photography only, never over UI"
-    },
-    "edges": "photography square-cornered and full-bleed; interactive controls pill-shaped; nothing else rounded",
-    "elevation": "UI casts nothing — depth by surface-tone shift only; inside photography, strands cast soft parallel shadows (single key, upper right)",
-    "imagery": "allover body-landscape frames — no face, no studio ground; warm single key from upper right, and the light dies downward: the upper band is the brightest zone of the frame, the bottom quarter the darkest; whites always blushed; product pieces photographed on crushed ivory silk",
-    "imagery_subject": "classic pearl necklaces only (amendment 2026-08-26): round calibrated pearls on knotted silk; the net of the hero is several long necklaces worn crossed, the festoons of the worn frames are layered strands of increasing length; the scroll object is one necklace in six arrangements; clasps and any metal stay out of frame (no-metal ban); never a sewn harness, bracelet, torque, baroque pearl or pearl on lips",
-    "iconography": "none — words and hairline rules do the work"
-  },
-
-  "signatures": [
-    {
-      "move": "Net-to-festoon",
-      "how": "diamonds above, festoons below; openings triple, light halves, top to bottom of the frame",
-      "when": "the macro-rhythm of every page: dense lit weave at the head loosening and darkening toward the foot; legs cross near 60 degrees; festoons stack in 4-6 parallel rows; crossings bunch into bright knots",
-      "never": "uniform mesh; horizontal or vertical strands; an S-curved strand"
-    },
-    {
-      "move": "Bead scales",
-      "how": "1.7/2.6/4.2% of frame width, tangent; one scale per strand",
-      "when": "any strand, drawn or photographed; the three scales may neighbour, never blend",
-      "never": "mixed scales inside one strand; gaps between beads"
-    },
-    {
-      "move": "One amber world",
-      "how": "the body is the ground; zero chromatic accent; whites 5% off pure (#fce1cc)",
-      "when": "everywhere — photography and UI share the axis; coverage per role sits in COLOUR; burnt void lives at the edges and in the deepest pockets between festoon rows, biased to the bottom corners",
-      "never": "a red, a blue, a green, a cold grey; a figure floating on studio ground; a horizon"
-    },
-    {
-      "move": "Pearl mirrors skin",
-      "how": "specular above, amber below; shadows redraw the net per frame",
-      "when": "photography and generated stills; the amber reflection fills the bead's lower third; lit nacre concentrates in the upper knots — below the frame's waist beads shift to blush",
-      "never": "an isolated clinical-white pearl; a bead without its context"
-    }
+ "meta": {
+  "name": "Résille",
+  "slug": "resille",
+  "source": [
+   "moodboard/Capture d'écran 2026-08-21 213735.png (dominant tile, chosen by Nicolas 2026-08-26, replacing an earlier pick)",
+   "secondary narrow details only: remaining 15 tiles of the Pearls V2 moodboard"
   ],
-
-  "weird_move": {
-    "what": "Strands only ever cross - except once: two twist into a braid, low in the frame",
-    "how": "one per page: a seam, a divider, the scroll-object's turn",
-    "why": "the discipline of the net is what makes the single entwining sensual; everywhere else the strands touch without holding"
-  },
-
-  "archetypes": [
-    {
-      "id": "net",
-      "purpose": "chapter hero",
-      "anatomy": "square-leaning frame filled edge to edge with netted skin; mesh tightens toward the lit top; void slivers and pockets 4-8%",
-      "content_shape": "zero words on the photograph"
-    },
-    {
-      "id": "festoon",
-      "purpose": "transition",
-      "anatomy": "festoon rows curving around a body edge; void band on one side under 8%",
-      "content_shape": "zero words on the photograph"
-    },
-    {
-      "id": "satin-still",
-      "purpose": "product",
-      "anatomy": "piece resting on crushed ivory silk, warm key, photographed soft shadow allowed",
-      "content_shape": "name + material + price, 9 words or fewer"
-    },
-    {
-      "id": "chrome",
-      "purpose": "trust text",
-      "anatomy": "sand-nacre ground 55%+, sienna ink, hairline rules, no accent colour",
-      "content_shape": "under 65 characters per line, 3 sizes"
-    }
+  "captured": "2026-08-26",
+  "medium_of_origin": "editorial body-jewellery photograph, square-leaning social crop; destination: e-commerce website",
+  "reference_image": "reference/resille.png",
+  "amendments": [
+   {
+    "date": "2026-08-26",
+    "by": "Nicolas (brief de sens) — ledger E0/E7",
+    "what": "subject of all imagery: classic, timeless pearl necklaces only — worn in number (layered strands, crossed sautoirs) to form the net; no sewn body harness, bracelet, torque, baroque pearls or pearls on lips; catalogue and editorial frames alike",
+    "unchanged": "the whole system — palette and coverage, type, space, signatures, bans, weird move, motion; soul.one_line kept as is: the net is now made of necklaces, the body stays the ground",
+    "prompt_md": "unchanged (2047 bytes); the subject rule lives in imagerie/BRIEFS.md and in every generation prompt"
+   },
+   {
+    "date": "2026-08-26",
+    "by": "V3 refero-design + design-dna (checkpoint approuvé « GO » par Nicolas)",
+    "what": "v2 — the DNA governs the look only: palette and coverage, light, matter, typography and its ratios, visual bans, weird move. Every layout law is removed from tests, bans, space and archetypes (never text over photography, max 3 sizes per frame, margin 8.5 % / column 83 %, photos full-bleed as a law, the chrome archetype, one sentence per chapter). Typography reset: PP Neue Montreal (inherited from the abandoned Claude Design skeleton, never measured on the tile) is replaced by Bodoni Moda (display) + Hanken Grotesk (text), ratios from the reference lock (Cori Corinne, Laura Monin).",
+    "unchanged": "soul, palette + coverage, light, matter, signatures « one amber world » and « pearl mirrors skin », visual bans, banned words, the braid",
+    "prompt_md": "recompiled ≤ 2 KB; archetypes are photographic archetypes for generation, never page layouts"
+   }
   ],
-
-  "motion": {
-    "easing": "one family only: cubic-bezier(0.16, 1, 0.3, 1) — a strand settles, it never bounces",
-    "durations": {
-      "hover": "200ms",
-      "reveal": "700ms",
-      "crossfade": "900ms",
-      "scrub": "bound to native scroll position — no duration of its own"
-    },
-    "entrances": "opacity plus a settle of 4% of the element's height or less, decelerating; never a scale pop",
-    "never_moves": [
-      "type",
-      "the ground",
-      "anything under prefers-reduced-motion: the full page reads complete as a static document"
-    ],
-    "reduced_motion": "the complete page, static — every content state visible without motion; never a degraded variant"
-  },
-
-  "voice": {
-    "register": "sensual, precise, silent; French first",
-    "sentence_length": "12 words median or fewer",
-    "headline_shape": "noun + material; no imperative verbs",
-    "banned_words": ["luxe", "luxury", "exclusif", "exclusive", "premium", "unique", "exceptionnel", "intemporel", "élégant", "raffiné"]
-  },
-
-  "bans": [
-    "Never text over photography, any frame",
-    "Never pure #fff or #000 in UI",
-    "No colour off the amber axis",
-    "No metallics anywhere",
-    "Never scatter beads",
-    "No UI shadows, glows, gradients",
-    "Never block capitals or superlatives",
-    "Never a second braid"
+  "not_copied": [
+   {
+    "item": "the photograph itself",
+    "why": "published editorial repost; moodboard photos are style references only — never shipped; no identifiable face is present in this tile, but any generation reference must also stay face-free",
+    "substitute": "brand-generated imagery reproducing the system: amber skin field, pearl net, festoons, warm single key"
+   },
+   {
+    "item": "nothing typographic",
+    "why": "Bodoni Moda (Indestructible Type, OFL) and Hanken Grotesk (Hanken Design Co., OFL) are open licences, self-hosted at build",
+    "substitute": "—"
+   }
   ],
-
-  "tests": [
-    {
-      "id": "in-palette",
-      "check": "78%+ pixels in palette.",
-      "fail_looks_like": "a foreign hue leaks into the warm world",
-      "auto": true,
-      "auto_check": { "fn": "palette_fidelity", "min_pct": 78, "tol": 24 }
-    },
-    {
-      "id": "contrast-floor",
-      "check": "Contrast 150+.",
-      "fail_looks_like": "the amber axis collapses into mud",
-      "auto": true,
-      "auto_check": { "fn": "contrast_min", "min_range": 150 }
-    },
-    {
-      "id": "void-restraint",
-      "check": "Void under 10%.",
-      "fail_looks_like": "the warm world turns into a dark theme",
-      "auto": true,
-      "auto_check": { "fn": "coverage_max", "role": "void", "max_pct": 10, "tol": 20 }
-    },
-    {
-      "id": "nacre-band",
-      "check": "Photos: nacre 20-30%.",
-      "fail_looks_like": "pearls read as sparse decoration or as wallpaper",
-      "auto": false
-    },
-    {
-      "id": "type-sizes",
-      "check": "Max 3 sizes per frame.",
-      "fail_looks_like": "hierarchy soup",
-      "auto": false
-    },
-    {
-      "id": "text-off-photo",
-      "check": "No text on photos at any stop.",
-      "fail_looks_like": "caption drift onto skin mid-scrub",
-      "auto": false
-    },
-    {
-      "id": "braid-once",
-      "check": "Exactly one braid per page.",
-      "fail_looks_like": "zero braids (generic) or several (gimmick)",
-      "auto": false
-    },
-    {
-      "id": "mesh-gradient",
-      "check": "Hero: openings grow top to bottom.",
-      "fail_looks_like": "a uniform grid — curtain, not garment",
-      "auto": false
-    }
+  "version": "2 (2026-08-26) — look-only"
+ },
+ "soul": {
+  "one_line": "A net of pearls as sole garment: amber skin as ground, diamonds above, festoons below, one braid.",
+  "adjectives": [
+   "sensual",
+   "dense",
+   "warm",
+   "ordered",
+   "tactile"
   ],
-
-  "secondary_sources": [
-    { "tile": "213918 — B&W baroque necklace down a back", "detail": "a single strand may run alone across bare skin as a quiet variant; beads may be baroque" },
-    { "tile": "212846 / 213846 — macro pearls on lips", "detail": "macro tactility for texture close-ups: gloss micro-highlights, visible pores", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" },
-    { "tile": "213909 — loose pearls on a ceramic plate", "detail": "daylight still-life variant for product frames" },
-    { "tile": "213857 — pearl harness on a kneeling figure", "detail": "festoon stacks read at full-body distance; drop-shaped pendants exist in the family", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" },
-    { "tile": "213837 — strands mapping a face", "detail": "strand-lines may trace anatomy; kept narrow — the V2 identity is the net, not the meridian", "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability" }
+  "lineage": "90s couture body jewellery",
+  "read_distance": "desk",
+  "energy": {
+   "density": 8,
+   "variance": 4,
+   "contrast": 6,
+   "warmth": 9
+  }
+ },
+ "palette": {
+  "colors": [
+   {
+    "role": "amber",
+    "hex": "#b06d45",
+    "name": "skin"
+   },
+   {
+    "role": "sienna",
+    "hex": "#7c3e1d",
+    "name": "shade"
+   },
+   {
+    "role": "sunlit",
+    "hex": "#d5925f",
+    "name": "glow"
+   },
+   {
+    "role": "nacre",
+    "hex": "#f0dbcd",
+    "name": "pale"
+   },
+   {
+    "role": "blush",
+    "hex": "#b99783",
+    "name": "rose"
+   },
+   {
+    "role": "void",
+    "hex": "#1a0e07",
+    "name": "burnt"
+   },
+   {
+    "role": "silk",
+    "hex": "#c8b2a4",
+    "name": "ivory"
+   }
   ],
-
-  "ui_derivation": {
-    "note": "Stage 4 token guidance, inferred — the reference contains no UI",
-    "chrome_ground": "sand nacre #f2e7dd (lit nacre lifted ~4% luminance, desaturated ~15%)",
-    "ink": "espresso #2b1408 (sienna deepened; never pure black)",
-    "hairline": "sienna at 25% opacity",
-    "accent": "none — emphasis is carried by size, spacing and the amber of photography",
-    "dropped_from_payload": "display-ratio and pure-pole checks live here as build rules: display 1.6-1.8x body; pure #fff and #000 each under 1% in UI"
+  "coverage": {
+   "amber": 27,
+   "sienna": 35,
+   "sunlit": 4,
+   "nacre": 12,
+   "blush": 14,
+   "void": 5,
+   "silk": 3
   },
-
-  "reconstruction": {
-    "attempted": true,
-    "passes": 2,
-    "gaps_found": [
-      "vertical light gradient missing: luminance roughly halves from the top band to the bottom band while the mesh opens — the net loosens as the light dies",
-      "lit-skin tone absent from the palette; sunlit skin #d5925f added at 4%",
-      "crossing knots unrecorded: where strands cross at the nape they bunch into the brightest zone of the frame",
-      "lower-register nacre unrecorded: below the frame's waist beads shift to blush; lit nacre lives in the upper knots",
-      "void under-specified: reference itself measures 6.2% — band corrected to 4-8%, biased to bottom corners",
-      "void placement wrong: the darkest passages are not only edge slivers — the pockets between festoon rows fall to burnt void, carrying the frame's p05"
-    ]
-  },
-
-  "uncertainty": [
-    { "field": "type", "confidence": 0.9, "note": "the tile carries no typography; the whole type system is adopted from the project's chrome-UI skeleton by brief, not measured" },
-    { "field": "motion", "confidence": 0.6, "note": "inferred from the drape of the reference and the sense brief; no motion source exists" },
-    { "field": "palette", "confidence": 0.7, "note": "source is a social-media repost screenshot and may carry a warm filter; the amber axis is trusted, absolute hex values less so" },
-    { "field": "signatures.bead-scales", "confidence": 0.75, "note": "diameters read at 2x zoom; ratio 1 : 1.5 : 2.4 plus or minus 0.3" },
-    { "field": "weird_move.braid singularity", "confidence": 0.75, "note": "one unmistakable braid low-left; a second twist may hide in the upper lattice at this resolution" },
-    { "field": "palette.no-metal ban", "confidence": 0.7, "note": "beads that read champagne-gold were sampled: all are amber reflections on nacre; if the physical piece has gold spacers, the ban should be revisited" }
+  "mode": "warm amber monochrome — heat is the only colour; no chromatic accent exists",
+  "banned": [
+   "pure #ffffff",
+   "pure #000000 in UI",
+   "any hue off the amber axis",
+   "metallic gold or silver anywhere",
+   "gradients in UI"
   ]
+ },
+ "type": {
+  "families": [
+   {
+    "role": "display",
+    "family": "Bodoni Moda",
+    "fallback": "Didot, Georgia",
+    "weights": [
+     400
+    ],
+    "axes": "opsz 6–96 follows the size; wght fixed 400",
+    "licence_risk": "OFL (open)",
+    "role_rule": "wordmark, the name of a piece, one title per page — never body, label, button, never a decorative one-word swap"
+   },
+   {
+    "role": "text",
+    "family": "Hanken Grotesk",
+    "fallback": "Arial",
+    "weights": [
+     400,
+     500
+    ],
+    "licence_risk": "OFL (open)",
+    "role_rule": "everything else: body 15 px, labels 12 px in tracked capitals, prices in tabular lining figures"
+   }
+  ],
+  "scale": {
+   "display_to_body_ratio": 10,
+   "note": "masthead ≈ 150 px on body 15 px at 1440 (Laura Monin 11×, D.S. & Durga 7.5×); floors: ≥ 8× at 1440, ≥ 5× at 390",
+   "steps": [
+    0.8,
+    1,
+    1.33,
+    2.67,
+    4.27,
+    6.4,
+    10
+   ],
+   "roles": {
+    "0.8": "label 12 px, tracked capitals",
+    "1": "body 15 px",
+    "1.33": "price on the product page 20 px",
+    "2.67": "piece name on a tile 40 px",
+    "4.27": "piece name on its page 64 px",
+    "6.4": "page title 96 px",
+    "10": "masthead 150 px"
+   }
+  },
+  "treatment": {
+   "display_tracking": "-0.012em at masthead size; -0.005em under 72 px; never positive",
+   "display_leading": "0.9 at masthead, 1.0 at names",
+   "body_leading": "1.55",
+   "case": "sentence case for copy and titles; capitals only for labels ≤ 12 px, tracked +0.12em",
+   "measure": "under 65 characters per line",
+   "numerals": "lining; tabular in prices; thin non-breaking space before € and between thousands",
+   "weight": "400 everywhere; 500 only for labels and buttons; never bold as emphasis"
+  }
+ },
+ "space": {
+  "note": "since v2 no layout rule lives here — grid, margins, columns and section order belong to refero-design's structure",
+  "photography": "edge to edge, square-cornered, never inside a card, never cropped by a border",
+  "negative_space": "photographic frames keep none — the skin itself is the emptiness held in the net's open diamonds"
+ },
+ "surface": {
+  "texture": {
+   "kind": "smooth lit skin, fine grain, beauty marks kept; nacre matte-silk with one soft specular per bead; crushed ivory silk only at bottom corners",
+   "opacity": "grain under 5%",
+   "scale": "micro",
+   "stacking": "grain inside photography only, never over UI"
+  },
+  "edges": "photography square-cornered; every UI control square-cornered too (radius 0) — nothing rounded, nothing pill-shaped",
+  "elevation": "UI casts nothing — no shadow, glow or gradient; depth by surface-tone shift and by the photograph only. Inside photography, strands cast soft parallel shadows (single key, upper right)",
+  "imagery": "allover body-landscape frames — no face, no studio ground; warm single key from upper right, and the light dies downward: the upper band is the brightest zone of the frame, the bottom quarter the darkest; whites always blushed; product pieces photographed on crushed ivory silk",
+  "imagery_subject": "classic pearl necklaces only (amendment 2026-08-26): round calibrated pearls on knotted silk; the net of the hero is several long necklaces worn crossed, the festoons of the worn frames are layered strands of increasing length; the scroll object is one necklace in six arrangements; clasps and any metal stay out of frame (no-metal ban); never a sewn harness, bracelet, torque, baroque pearl or pearl on lips",
+  "iconography": "none — words, hairlines and the photographs do the work; the only glyphs are + / − / × and → drawn in the text face"
+ },
+ "signatures": [
+  {
+   "move": "Net-to-festoon",
+   "how": "diamonds above, festoons below; openings 3x wider, light halves, top to bottom",
+   "when": "the macro-rhythm of every page: dense lit weave at the head loosening and darkening toward the foot; legs cross near 60 degrees; festoons stack in 4-6 parallel rows; crossings bunch into bright knots",
+   "never": "uniform mesh; horizontal or vertical strands; an S-curved strand"
+  },
+  {
+   "move": "Bead scales",
+   "how": "1.7/2.6/4.2% of frame width, tangent; one scale per strand",
+   "when": "any strand, drawn or photographed; the three scales may neighbour, never blend",
+   "never": "mixed scales inside one strand; gaps between beads"
+  },
+  {
+   "move": "One amber world",
+   "how": "the body is the ground; zero chromatic accent; whites 5% off pure",
+   "when": "everywhere — photography and UI share the axis; coverage per role sits in COLOUR; burnt void lives at the edges and in the deepest pockets between festoon rows, biased to the bottom corners",
+   "never": "a red, a blue, a green, a cold grey; a figure floating on studio ground; a horizon"
+  },
+  {
+   "move": "Pearl mirrors skin",
+   "how": "specular above, amber below per bead; shadows redraw the net",
+   "when": "photography and generated stills; the amber reflection fills the bead's lower third; lit nacre concentrates in the upper knots — below the frame's waist beads shift to blush",
+   "never": "an isolated clinical-white pearl; a bead without its context"
+  }
+ ],
+ "weird_move": {
+  "what": "Strands only ever cross - except once: two twist into a braid, low in the frame",
+  "how": "one per page, as a seam",
+  "why": "the discipline of the net is what makes the single entwining sensual; everywhere else the strands touch without holding"
+ },
+ "archetypes": [
+  {
+   "id": "net",
+   "purpose": "photo: hero, net on skin",
+   "anatomy": "frame filled edge to edge with netted skin; mesh tightens toward the lit top; void slivers and pockets 4-8%",
+   "content_shape": "generation only — no page-layout meaning"
+  },
+  {
+   "id": "festoon",
+   "purpose": "photo: worn festoons",
+   "anatomy": "festoon rows curving around a body edge; void band on one side under 8%",
+   "content_shape": "generation only"
+  },
+  {
+   "id": "satin-still",
+   "purpose": "photo: product on silk",
+   "anatomy": "one piece resting on silk, warm key, soft photographed shadow allowed",
+   "content_shape": "generation only"
+  },
+  {
+   "id": "macro",
+   "purpose": "photo: nacre close-up",
+   "anatomy": "a run of pearls filling the frame, one specular per bead, amber reflection in the lower third",
+   "content_shape": "generation only"
+  }
+ ],
+ "motion": {
+  "easing": "one family only, ease-out cubic-bezier(0.2, 0, 0, 1) for entrances, ease-in for exits — a strand settles, it never bounces",
+  "durations": {
+   "hover": "120ms",
+   "state": "200ms",
+   "drawer": "320ms",
+   "scrub": "bound to native scroll position — no duration of its own"
+  },
+  "entrances": "opacity plus a settle of 8px or less, decelerating; never a scale pop",
+  "never_moves": [
+   "type at rest",
+   "the ground",
+   "anything under prefers-reduced-motion: the full page reads complete as a static document"
+  ],
+  "reduced_motion": "the complete page, static — posters instead of loops, the braid state instead of the scrub; never a degraded variant",
+  "source": "feel from the DNA, timings from refero-design motion.md (V3)"
+ },
+ "voice": {
+  "register": "sensual, precise, silent; French first",
+  "sentence_length": "12 words median or fewer",
+  "headline_shape": "noun + material; no imperative verbs",
+  "banned_words": [
+   "luxe",
+   "luxury",
+   "exclusif",
+   "exclusive",
+   "premium",
+   "unique",
+   "exceptionnel",
+   "intemporel",
+   "élégant",
+   "raffiné"
+  ],
+  "imperatives": "only on buttons: Ajouter au panier, Commander, Payer, Voir le panier"
+ },
+ "bans": [
+  "Never pure #fff or #000 in UI",
+  "No colour off the amber axis",
+  "No metallics anywhere",
+  "No UI shadow, glow, gradient or radius",
+  "Never capitals above 12px or superlatives",
+  "Never scatter beads",
+  "Never a second braid",
+  "Never a face"
+ ],
+ "tests": [
+  {
+   "id": "in-palette",
+   "check": "78%+ in palette.",
+   "fail_looks_like": "a foreign hue leaks into the warm world",
+   "auto": true,
+   "auto_check": {
+    "fn": "palette_fidelity",
+    "min_pct": 78,
+    "tol": 24
+   }
+  },
+  {
+   "id": "contrast-floor",
+   "check": "Contrast 150+.",
+   "fail_looks_like": "the amber axis collapses into mud",
+   "auto": true,
+   "auto_check": {
+    "fn": "contrast_min",
+    "min_range": 150,
+    "exclude_ground": "#f2e7dd",
+    "ground_tol": 10,
+    "min_photo_pct": 15
+   },
+   "note": "measured on the photographic pixels of a rendered viewport (the sand chrome is excluded); a viewport with under 15% photography is a chrome frame where ink/sand contrast (14.3:1) holds by token"
+  },
+  {
+   "id": "void-restraint",
+   "check": "Void under 10%.",
+   "fail_looks_like": "the warm world turns into a dark theme",
+   "auto": true,
+   "auto_check": {
+    "fn": "coverage_max",
+    "role": "void",
+    "max_pct": 10,
+    "tol": 20
+   }
+  },
+  {
+   "id": "pure-poles",
+   "check": "#fff/#000 each under 1% of UI.",
+   "fail_looks_like": "a clinical white panel or a black bar breaks the amber world",
+   "auto": true,
+   "auto_check": {
+    "fn": "pure_poles",
+    "max_pct": 1,
+    "tol": 6
+   }
+  },
+  {
+   "id": "amber-axis",
+   "check": "Off-axis hue under 1%.",
+   "fail_looks_like": "a blue link, a green badge, a cold grey",
+   "auto": true,
+   "auto_check": {
+    "fn": "hue_axis",
+    "center": 24,
+    "tol_deg": 18,
+    "min_chroma": 0.1,
+    "max_pct": 1
+   }
+  },
+  {
+   "id": "nacre-band",
+   "check": "Photos: nacre 20-30%.",
+   "fail_looks_like": "pearls read as sparse decoration or as wallpaper",
+   "auto": false
+  },
+  {
+   "id": "display-ratio",
+   "check": "Hero display 8x+ body.",
+   "fail_looks_like": "a site of small text — no presence",
+   "auto": false,
+   "harness": "Playwright computed styles (site/qa/qa.mjs)",
+   "note": "floors per viewport: 8x at 1440, 6x at 768, 5x at 390"
+  },
+  {
+   "id": "braid-once",
+   "check": "One braid per page.",
+   "fail_looks_like": "zero braids (generic) or several (gimmick)",
+   "auto": false,
+   "harness": "Playwright DOM count of [data-braid] (site/qa/qa.mjs)"
+  },
+  {
+   "id": "no-chrome-effects",
+   "check": "0 shadow/gradient/radius in CSS.",
+   "fail_looks_like": "soft cards, pills, glows",
+   "auto": false,
+   "harness": "CSS lint (site/qa/qa.mjs)"
+  },
+  {
+   "id": "mesh-gradient",
+   "check": "Hero photo: openings grow downward.",
+   "fail_looks_like": "a uniform grid — curtain, not garment",
+   "auto": false,
+   "scope": "image generation only"
+  },
+  {
+   "id": "no-metal",
+   "check": "No metal in any image.",
+   "fail_looks_like": "a gold spacer catches the light",
+   "auto": false,
+   "scope": "image generation only"
+  }
+ ],
+ "secondary_sources": [
+  {
+   "tile": "213918 — B&W baroque necklace down a back",
+   "detail": "a single strand may run alone across bare skin as a quiet variant; beads may be baroque"
+  },
+  {
+   "tile": "212846 / 213846 — macro pearls on lips",
+   "detail": "macro tactility for texture close-ups: gloss micro-highlights, visible pores",
+   "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability"
+  },
+  {
+   "tile": "213909 — loose pearls on a ceramic plate",
+   "detail": "daylight still-life variant for product frames"
+  },
+  {
+   "tile": "213857 — pearl harness on a kneeling figure",
+   "detail": "festoon stacks read at full-body distance; drop-shaped pendants exist in the family",
+   "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability"
+  },
+  {
+   "tile": "213837 — strands mapping a face",
+   "detail": "strand-lines may trace anatomy; kept narrow — the V2 identity is the net, not the meridian",
+   "status": "deprecated 2026-08-26 — subject off-brief (necklaces only); kept for traceability"
+  }
+ ],
+ "ui_derivation": {
+  "note": "chrome tokens for the site (V3) — derived from the palette, roles fixed by the reference lock (Saint Laurent, Aesop)",
+  "chrome_ground": "sand nacre #f2e7dd (lit nacre lifted ~4% luminance, desaturated ~15%)",
+  "ink": "espresso #2b1408 (sienna deepened; never pure black)",
+  "ink_secondary": "espresso at 62% — descriptions and captions; never below 60%",
+  "hairline": "sienna at 25% opacity — field borders, list separators, radios; never decoration",
+  "primary_action": "espresso fill, sand text — Ajouter au panier, Commander, Payer only",
+  "secondary_action": "1px espresso at 35%, transparent fill",
+  "focus": "2px sienna outline, 3px offset",
+  "accent": "none — emphasis is carried by size, spacing and the amber of photography",
+  "radius": "0 everywhere",
+  "shadow": "none everywhere"
+ },
+ "reconstruction": {
+  "attempted": true,
+  "passes": 2,
+  "gaps_found": [
+   "vertical light gradient missing: luminance roughly halves from the top band to the bottom band while the mesh opens — the net loosens as the light dies",
+   "lit-skin tone absent from the palette; sunlit skin #d5925f added at 4%",
+   "crossing knots unrecorded: where strands cross at the nape they bunch into the brightest zone of the frame",
+   "lower-register nacre unrecorded: below the frame's waist beads shift to blush; lit nacre lives in the upper knots",
+   "void under-specified: reference itself measures 6.2% — band corrected to 4-8%, biased to bottom corners",
+   "void placement wrong: the darkest passages are not only edge slivers — the pockets between festoon rows fall to burnt void, carrying the frame's p05"
+  ]
+ },
+ "uncertainty": [
+  {
+   "field": "type",
+   "confidence": 0.8,
+   "note": "chosen, not measured — the tile carries no typography; Bodoni Moda + Hanken Grotesk and the 10× ratio come from the V3 reference lock (Cori Corinne, Laura Monin, Saint Laurent, Aesop)"
+  },
+  {
+   "field": "motion",
+   "confidence": 0.6,
+   "note": "inferred from the drape of the reference and the sense brief; no motion source exists"
+  },
+  {
+   "field": "palette",
+   "confidence": 0.7,
+   "note": "source is a social-media repost screenshot and may carry a warm filter; the amber axis is trusted, absolute hex values less so"
+  },
+  {
+   "field": "signatures.bead-scales",
+   "confidence": 0.75,
+   "note": "diameters read at 2x zoom; ratio 1 : 1.5 : 2.4 plus or minus 0.3"
+  },
+  {
+   "field": "weird_move.braid singularity",
+   "confidence": 0.75,
+   "note": "one unmistakable braid low-left; a second twist may hide in the upper lattice at this resolution"
+  },
+  {
+   "field": "palette.no-metal ban",
+   "confidence": 0.7,
+   "note": "beads that read champagne-gold were sampled: all are amber reflections on nacre; if the physical piece has gold spacers, the ban should be revisited"
+  },
+  {
+   "field": "tests.amber-axis",
+   "confidence": 0.7,
+   "note": "±18° around 24° was set on the palette hexes; video frames and skin highlights may need the tolerance widened to ±22°"
+  }
+ ]
 }

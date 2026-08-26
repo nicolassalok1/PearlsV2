@@ -1,21 +1,19 @@
 {
-  "name": "pearls-v2",
+  "name": "pearls",
   "private": true,
-  "version": "0.2.0",
+  "version": "3.0.0",
   "scripts": {
     "tokens": "node tools/generate-tokens.mjs",
-    "dev": "next dev",
+    "dev": "npm run tokens && next dev",
     "build": "npm run tokens && next build",
-    "start": "next start"
+    "start": "next start",
+    "qa": "node qa/qa.mjs",
+    "lint:css": "node qa/lint-css.mjs"
   },
   "dependencies": {
-    "@base-ui-components/react": "1.0.0-rc.0",
-    "@fontsource-variable/inter": "^5.2.5",
-    "embla-carousel-react": "^8.6.0",
-    "motion": "^12.15.0",
-    "next": "^15.3.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "next": "15.5.24",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
