@@ -1,0 +1,82 @@
+{
+ "out/piece-ras-du-cou-porte.webp": {
+  "src": "Q1a",
+  "bytes": 288172,
+  "check": "93.3 / 154 / 8.4"
+ },
+ "out/piece-ras-du-cou-porte-768.webp": {
+  "src": "Q1a",
+  "bytes": 63384,
+  "check": "93.2 / 154 / 8.3"
+ },
+ "out/piece-ras-du-cou-macro.webp": {
+  "src": "Q1b",
+  "bytes": 156486,
+  "check": "93.9 / 152 / 6.1"
+ },
+ "out/piece-ras-du-cou-macro-768.webp": {
+  "src": "Q1b",
+  "bytes": 61454,
+  "check": "93.9 / 152 / 6.1"
+ },
+ "out/piece-princesse-porte.webp": {
+  "src": "Q2a",
+  "bytes": 300310,
+  "check": "94.1 / 158 / 5.8"
+ },
+ "out/piece-princesse-porte-768.webp": {
+  "src": "Q2a",
+  "bytes": 64524,
+  "check": "94.1 / 158 / 5.8"
+ },
+ "out/piece-princesse-macro.webp": {
+  "src": "Q2b",
+  "bytes": 156900,
+  "check": "96.6 / 152 / 1.8"
+ },
+ "out/piece-princesse-macro-768.webp": {
+  "src": "Q2b",
+  "bytes": 58524,
+  "check": "96.6 / 152 / 1.9"
+ },
+ "out/piece-double-rang-porte.webp": {
+  "src": "Q3a",
+  "bytes": 296934,
+  "check": "94.3 / 154 / 7.7"
+ },
+ "out/piece-double-rang-porte-768.webp": {
+  "src": "Q3a",
+  "bytes": 70742,
+  "check": "94.3 / 154 / 7.7"
+ },
+ "out/piece-double-rang-macro.webp": {
+  "src": "Q3b",
+  "bytes": 225792,
+  "check": "97.3 / 157 / 4.6"
+ },
+ "out/piece-double-rang-macro-768.webp": {
+  "src": "Q3b",
+  "bytes": 81412,
+  "check": "97.2 / 157 / 4.6"
+ },
+ "out/piece-opera-porte.webp": {
+  "src": "Q4a",
+  "bytes": 412010,
+  "check": "92.5 / 153 / 9.3"
+ },
+ "out/piece-opera-porte-768.webp": {
+  "src": "Q4a",
+  "bytes": 81536,
+  "check": "92.5 / 153 / 9.3"
+ },
+ "out/piece-opera-macro.webp": {
+  "src": "Q4b",
+  "bytes": 157036,
+  "check": "97.2 / 165 / 5.8"
+ },
+ "out/piece-opera-macro-768.webp": {
+  "src": "Q4b",
+  "bytes": 63168,
+  "check": "97.2 / 165 / 5.8"
+ }
+}
